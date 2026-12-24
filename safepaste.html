@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <!-- SafePaste 단일 HTML 빌드(자동 생성) — 외부 요청 0 · Zero-PII · build-single.mjs로 재생성 -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="index, follow" />
+  <title>SafePaste — AI에 붙여넣기 전 개인정보 즉시 마스킹</title>
+  <meta name="description" content="로그·SQL·문서에 섞인 주민등록번호, 전화번호, 계좌번호, 카드번호, API 키를 100% 브라우저 안에서 즉시 마스킹합니다. 입력 내용은 서버로 0바이트도 전송되지 않습니다." />
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYWZlUGFzdGUiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMjU2M2ViIi8+CiAgPHBhdGggZD0iTTMyIDEybDE1IDZ2MTJjMCAxMC02LjQgMTcuNi0xNSAyMS04LjYtMy40LTE1LTExLTE1LTIxVjE4bDE1LTZ6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTI0IDMybDYgNiAxMS0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" type="image/svg+xml" />
+  <style>
+/* SafePaste 실험 프리뷰 v0.1 — 외부 폰트·외부 리소스 없음(시스템 폰트만). */
+:root {
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --bg: #ffffff;
+  --bg-alt: #f8fafc;
+  --bg-tint: #eff6ff;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --safe: #047857;
+  --safe-bg: #ecfdf5;
+  --warn-bg: #fff7ed;
+  --warn-ink: #9a3412;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { line-height: 1.25; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+a { color: var(--accent-dark); }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.08em 0.36em;
+  word-break: break-all;
+}
+
+.wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip-link:focus { left: 12px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 62px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+}
+.brand img { display: block; border-radius: 7px; }
+.brand-name { font-size: 1.06rem; letter-spacing: -0.01em; }
+.brand-sub { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.site-nav {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.site-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--accent-dark); border-bottom-color: var(--accent); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill-preview { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fed7aa; }
+.pill-safe { background: var(--safe-bg); color: var(--safe); border: 1px solid #a7f3d0; }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 64px 0 56px;
+  background:
+    radial-gradient(900px 420px at 85% -10%, #dbeafe 0%, transparent 60%),
+    radial-gradient(700px 360px at -10% 110%, #dcfce7 0%, transparent 55%),
+    var(--bg);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 44px;
+  align-items: center;
+}
+.eyebrow {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+.hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; }
+.hl { color: var(--accent-dark); }
+.lead { margin-top: 18px; font-size: 1.06rem; color: var(--ink-soft); max-width: 56ch; }
+.hero-cta { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  padding: 9px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-lg { padding: 13px 22px; font-size: 1rem; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+.btn-primary-soft { background: var(--bg-tint); color: var(--accent-dark); border-color: #bfdbfe; }
+.btn-primary-soft:hover:not(:disabled) { background: #dbeafe; }
+.btn-ghost { background: #fff; color: var(--ink-soft); border-color: var(--line-strong); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--muted); color: var(--ink); }
+.btn-chip { background: #fff; border-color: var(--line-strong); color: var(--ink-soft); font-size: 0.86rem; padding: 6px 12px; }
+.btn-chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  text-decoration: underline;
+  padding: 0;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.trust-badges {
+  list-style: none;
+  padding: 0;
+  margin: 34px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 620px;
+}
+.trust-badges li {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.86rem;
+}
+.trust-badges strong { font-size: 0.9rem; }
+.trust-badges span { color: var(--muted); font-size: 0.78rem; }
+
+.hero-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.hero-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line);
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--safe); box-shadow: 0 0 0 4px rgba(4, 120, 87, 0.14); }
+.flow { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.flow li { display: flex; gap: 12px; }
+.flow-num {
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--bg-tint);
+  color: var(--accent-dark);
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.flow p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+.hero-card-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 56px 0; }
+.section-alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.section-lead { margin-top: 12px; color: var(--ink-soft); max-width: 72ch; }
+.tool-privacy-note { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--muted); }
+.limit-note {
+  margin-top: 16px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid #fed7aa;
+  border-left: 4px solid #f59e0b;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.limit-note strong { font-weight: 800; }
+
+.cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.card p { margin-top: 8px; color: var(--ink-soft); font-size: 0.94rem; }
+.card-tag { font-size: 0.8rem !important; color: var(--muted) !important; margin-top: 12px !important; }
+.stat-card .stat-label { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.stat-card .stat-value { margin: 6px 0 2px; font-size: 2rem; font-weight: 800; color: var(--accent-dark); letter-spacing: -0.02em; }
+
+/* ---------- Tool ---------- */
+.section-tool { background: var(--bg-tint); border-top: 1px solid #dbeafe; border-bottom: 1px solid #dbeafe; }
+.notice { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fed7aa; padding: 10px 14px; border-radius: var(--radius-sm); }
+
+.preset-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.preset-label { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+
+.rules-panel {
+  border: 1px solid #bfdbfe;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px 14px;
+  margin: 0 0 16px;
+}
+.rules-panel legend { font-weight: 800; font-size: 0.92rem; padding: 0 6px; }
+.legend-sub { font-weight: 500; color: var(--muted); font-size: 0.82rem; }
+.rule-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px 16px;
+}
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.86rem;
+  padding: 4px 0;
+  cursor: pointer;
+}
+.rule-item input { margin-top: 4px; accent-color: var(--accent); }
+.rule-item .rule-label { font-weight: 700; display: block; line-height: 1.35; }
+.rule-item .rule-hint { color: var(--muted); font-size: 0.76rem; display: block; line-height: 1.35; }
+
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pane {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.pane-head { display: flex; justify-content: space-between; align-items: baseline; }
+.pane-head label { font-weight: 800; font-size: 0.94rem; }
+.char-count { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.text-area {
+  width: 100%;
+  resize: vertical;
+  min-height: 240px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: #fcfdff;
+}
+.text-area:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+#out-text { background: var(--bg-alt); }
+.pane-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.result-stats {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  background: var(--safe-bg);
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 2.2em;
+}
+.result-stats.is-empty { background: var(--bg-alt); border-color: var(--line); color: var(--muted); }
+
+.findings { border-top: 1px dashed var(--line); padding-top: 8px; font-size: 0.84rem; }
+.findings summary { cursor: pointer; font-weight: 700; color: var(--ink-soft); }
+.summary-sub { font-weight: 500; color: var(--muted); font-size: 0.78rem; }
+.findings-body { margin-top: 8px; max-height: 220px; overflow: auto; }
+.findings-body table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.findings-body th, .findings-body td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.findings-body th { color: var(--muted); font-weight: 700; }
+.findings-body td code { word-break: break-all; }
+.findings-empty { color: var(--muted); font-size: 0.82rem; }
+
+.local-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.local-stats { font-size: 0.84rem; color: var(--ink-soft); margin: 0; }
+.micro-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+/* ---------- Steps ---------- */
+.steps {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  counter-reset: step;
+}
+.step {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px 18px;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.step p { color: var(--ink-soft); font-size: 0.93rem; margin-top: 6px; }
+
+/* ---------- Rules table ---------- */
+.table-wrap { margin-top: 20px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.rules-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 640px; }
+.rules-table th, .rules-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rules-table thead th { background: var(--bg-alt); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.01em; }
+.rules-table tbody tr:last-child td { border-bottom: none; }
+.rules-table td:first-child { font-weight: 700; white-space: nowrap; }
+.rules-table td:last-child { white-space: nowrap; color: var(--ink-soft); }
+
+/* ---------- Verify box ---------- */
+.verify-box {
+  margin-top: 18px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.verify-box ol { margin: 10px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: 0.94rem; }
+.verify-box li + li { margin-top: 6px; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 24px 0; }
+.footer-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .cards-3, .steps { grid-template-columns: 1fr; }
+  .tool-grid { grid-template-columns: 1fr; }
+  .trust-badges { grid-template-columns: 1fr; max-width: none; }
+}
+@media (max-width: 640px) {
+  .cards-2 { grid-template-columns: 1fr; }
+  .site-nav { order: 3; width: 100%; margin-left: 0; gap: 12px; }
+  .hero { padding: 40px 0 36px; }
+  .section { padding: 40px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#tool">도구로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="SafePaste 홈">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTYWZlUGFzdGUiPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMjU2M2ViIi8+CiAgPHBhdGggZD0iTTMyIDEybDE1IDZ2MTJjMCAxMC02LjQgMTcuNi0xNSAyMS04LjYtMy40LTE1LTExLTE1LTIxVjE4bDE1LTZ6IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTI0IDMybDYgNiAxMS0xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU2M2ViIiBzdHJva2Utd2lkdGg9IjQuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="28" height="28" />
+        <span class="brand-name">SafePaste</span>
+        <span class="brand-sub">세이프페이스트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 섹션">
+        <a href="#tool">마스킹 도구</a>
+        <a href="#how">작동 방식</a>
+        <a href="#rules">감지 항목</a>
+        <a href="#privacy">Zero-PII</a>
+        <a href="#experiment">공개 안내</a>
+      </nav>
+      <span class="pill pill-safe">무료 공개 · 수집 없음</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Zero-PII · 100% 브라우저 로컬 처리</p>
+          <h1>AI에 붙여넣기 전에,<br /><span class="hl">개인정보부터 가리세요.</span></h1>
+          <p class="lead">
+            로그·SQL·문서에 섞인 주민등록번호, 전화번호, 계좌번호, 카드번호, API 키를
+            브라우저 안에서 1초 만에 마스킹합니다.
+            입력한 내용은 <strong>서버로 0바이트도 전송되지 않습니다.</strong>
+          </p>
+          <p class="limit-note" role="note">
+            <strong>붙여넣기 전 1차 필터, 최종 확인은 본인</strong>
+            — 자동 감지는 보조 수단입니다. 공유·붙여넣기 전에 결과를 직접 확인하세요.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#tool">지금 바로 마스킹하기</a>
+            <a class="btn btn-ghost btn-lg" href="#privacy">Zero-PII 작동 방식</a>
+          </div>
+          <ul class="trust-badges" aria-label="핵심 보장">
+            <li><strong>서버 전송 0바이트</strong><span>CSP connect-src 'none'</span></li>
+            <li><strong>가입 없음 · 무료</strong><span>결제·광고 없음</span></li>
+            <li><strong>트래커 0 · 쿠키 0</strong><span>입력 원문 저장 0</span></li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="Zero-PII 요약">
+          <div class="hero-card-head">
+            <span class="dot" aria-hidden="true"></span>
+            <span>브라우저 밖으로 나가는 것: <strong>없음</strong></span>
+          </div>
+          <ol class="flow">
+            <li><span class="flow-num">1</span><div><strong>붙여넣기</strong><p>원본 로그·쿼리·메모를 입력 칸에 붙입니다.</p></div></li>
+            <li><span class="flow-num">2</span><div><strong>로컬 마스킹</strong><p>브라우저 JS가 민감값을 <code>[TYPE_n]</code> 토큰으로 바꿉니다.</p></div></li>
+            <li><span class="flow-num">3</span><div><strong>복사·다운로드</strong><p>정제된 텍스트를 AI·이슈·동료에게 안전하게 공유합니다.</p></div></li>
+          </ol>
+          <p class="hero-card-foot">네트워크 탭을 열어 두고 눌러 보세요. 요청은 <strong>0개</strong>입니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="usecase-title">
+      <div class="wrap">
+        <h2 id="usecase-title">이런 순간에 씁니다</h2>
+        <div class="cards-3">
+          <article class="card">
+            <h3>SI·SM 개발자</h3>
+            <p>운영 에러 로그를 ChatGPT·이슈 트래커에 붙이기 전에, 사용자 정보와 토큰을 먼저 가립니다.</p>
+            <p class="card-tag">스프링 로그 · 스택트레이스 · Authorization</p>
+          </article>
+          <article class="card">
+            <h3>운영·DBA 담당자</h3>
+            <p>운영 DB 조회 결과와 배치 쿼리를 공유할 때 주민번호·계좌·카드번호를 즉시 정리합니다.</p>
+            <p class="card-tag">SQL 결과 · 배치 로그 · 접속 문자열</p>
+          </article>
+          <article class="card">
+            <h3>사무·관리 담당자</h3>
+            <p>고객 문의 메모, 정산 메모, 거래처 정보를 외부 도구에 옮기기 전에 민감값을 지웁니다.</p>
+            <p class="card-tag">문의 메모 · 정산표 · 거래처 연락처</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tool" id="tool" aria-labelledby="tool-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">바로 사용 — 설치·가입 없음</p>
+            <h2 id="tool-title">마스킹 도구</h2>
+          </div>
+          <p class="tool-privacy-note">
+            <span class="pill pill-safe">로컬 전용</span>
+            아래 모든 처리는 이 브라우저 탭 안에서만 일어납니다.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="notice">이 도구는 JavaScript가 필요합니다. 모든 처리는 브라우저에서만 일어나며 서버로 아무것도 보내지 않습니다.</p>
+        </noscript>
+
+        <div class="preset-bar" role="group" aria-label="샘플 불러오기">
+          <span class="preset-label">샘플 불러오기 (모두 가상 데이터):</span>
+          <button type="button" class="btn btn-chip" data-sample="spring_log">스프링 부트 오류 로그</button>
+          <button type="button" class="btn btn-chip" data-sample="sql_batch">SQL · 배치 쿼리</button>
+          <button type="button" class="btn btn-chip" data-sample="customer_memo">고객 문의 메모</button>
+        </div>
+
+        <fieldset class="rules-panel">
+          <legend>감지 규칙 <span class="legend-sub">(기본 12종 자동 + IP 선택)</span></legend>
+          <div id="rule-list" class="rule-list"></div>
+        </fieldset>
+
+        <div class="tool-grid">
+          <div class="pane">
+            <div class="pane-head">
+              <label for="src-text">원본 텍스트</label>
+              <span id="src-count" class="char-count">0자</span>
+            </div>
+            <textarea id="src-text" class="text-area" rows="16" spellcheck="false" autocomplete="off"
+              placeholder="로그·SQL·문서를 여기에 붙여넣으세요. 입력한 내용은 서버로 전송되지 않습니다."></textarea>
+            <div class="pane-actions">
+              <button type="button" id="btn-mask" class="btn btn-primary">개인정보 마스킹 ▸</button>
+              <button type="button" id="btn-reset" class="btn btn-ghost">초기화</button>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-head">
+              <label for="out-text">마스킹 결과</label>
+              <span id="out-count" class="char-count">0자</span>
+            </div>
+            <textarea id="out-text" class="text-area" rows="16" readonly spellcheck="false"
+              placeholder="마스킹 결과가 여기에 표시됩니다."></textarea>
+            <div class="pane-actions">
+              <button type="button" id="btn-copy" class="btn btn-primary-soft" disabled>복사</button>
+              <button type="button" id="btn-download" class="btn btn-ghost" disabled>.txt 다운로드</button>
+              <button type="button" id="btn-unmask" class="btn btn-ghost" disabled>세션 내 원복</button>
+            </div>
+            <p id="result-stats" class="result-stats" aria-live="polite">아직 실행하지 않았습니다.</p>
+            <details id="findings-panel" class="findings">
+              <summary>치환 내역 <span class="summary-sub">(이 탭 메모리에만 존재 · 저장 안 함)</span></summary>
+              <div id="findings-body" class="findings-body"></div>
+            </details>
+          </div>
+        </div>
+
+        <p class="limit-note" role="note">
+          <strong>붙여넣기 전 1차 필터, 최종 확인은 본인</strong>
+          — 자동 감지 규칙이 놓친 값이 있을 수 있으니, 복사·공유 전 결과를 꼭 직접 확인하세요.
+        </p>
+
+        <div class="local-stats-row">
+          <p id="local-stats" class="local-stats">이 브라우저 누적: 방문 – · 마스킹 –회 — localStorage에만 기록, 서버 전송 없음</p>
+          <button type="button" id="btn-clear-stats" class="btn btn-link">로컬 기록 지우기</button>
+        </div>
+        <p class="micro-note">
+          입력 원문은 저장하지 않습니다. 새로고침하면 사라집니다. localStorage에는 방문·실행 횟수와 시각만 남습니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">3단계로 끝납니다</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>붙여넣기</h3>
+            <p>공유하려는 로그·SQL·문서를 왼쪽 입력 칸에 그대로 붙입니다. 샘플 버튼으로 바로 체험할 수도 있습니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>마스킹 실행</h3>
+            <p>브라우저 안의 규칙 엔진이 주민번호·전화·계좌·카드·토큰 등을 <code>[RRN_1]</code> 같은 일관 토큰으로 바꿉니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>복사·다운로드</h3>
+            <p>정제된 결과를 원클릭으로 복사하거나 .txt로 내려받아 AI·이슈·메일로 안전하게 공유합니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="rules" aria-labelledby="rules-title">
+      <div class="wrap">
+        <h2 id="rules-title">무엇을 가리나요</h2>
+        <p class="section-lead">한국 업무 문서에서 자주 섞이는 12종을 기본으로 감지하고, IP 주소는 선택으로 켭니다. 같은 값은 같은 번호의 토큰으로 바뀌어 문맥이 유지됩니다.</p>
+        <div class="table-wrap">
+          <table class="rules-table">
+            <thead>
+              <tr><th scope="col">감지 항목</th><th scope="col">예시 입력</th><th scope="col">결과 토큰</th><th scope="col">기본</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>주민등록번호</td><td><code>900101-1234567</code></td><td><code>[RRN_1]</code></td><td>켜짐</td></tr>
+              <tr><td>전화번호</td><td><code>010-1234-5678</code> · <code>02-123-4567</code> · <code>+82 10-1234-5678</code></td><td><code>[PHONE_1]</code></td><td>켜짐</td></tr>
+              <tr><td>이메일</td><td><code>kim.dev@example.com</code></td><td><code>[EMAIL_1]</code></td><td>켜짐</td></tr>
+              <tr><td>카드번호</td><td><code>4111-1111-1111-1111</code></td><td><code>[CARD_1]</code></td><td>켜짐</td></tr>
+              <tr><td>사업자등록번호</td><td><code>123-45-67890</code></td><td><code>[BIZ_NO_1]</code></td><td>켜짐</td></tr>
+              <tr><td>계좌번호</td><td><code>국민은행 123456-78-901234</code></td><td><code>[ACCOUNT_1]</code></td><td>켜짐</td></tr>
+              <tr><td>비밀번호·토큰 값</td><td><code>password=Spring!2026</code> · <code>비밀번호=admin1234!</code></td><td><code>[SECRET_1]</code></td><td>켜짐</td></tr>
+              <tr><td>Authorization 헤더</td><td><code>Authorization: Bearer abcdef1234567890</code></td><td><code>[TOKEN_1]</code></td><td>켜짐</td></tr>
+              <tr><td>JWT 토큰</td><td><code>eyJhbGciOiJIUzI1NiJ9.eyJ…</code></td><td><code>[JWT_1]</code></td><td>켜짐</td></tr>
+              <tr><td>클라우드·API 키</td><td><code>AKIA…</code> · <code>ghp_…</code> · <code>sk-…</code> · <code>AIza…</code></td><td><code>[API_KEY_1]</code></td><td>켜짐</td></tr>
+              <tr><td>PEM 개인키</td><td><code>-----BEGIN PRIVATE KEY----- …</code></td><td><code>[PRIVATE_KEY_1]</code></td><td>켜짐</td></tr>
+              <tr><td>IP 주소</td><td><code>121.130.12.45</code> · <code>10.20.30.40</code></td><td><code>[IP_1]</code></td><td>선택(기본 꺼짐)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 id="privacy-title">Zero-PII — 말이 아니라 구조로 증명합니다</h2>
+        <div class="cards-2">
+          <article class="card">
+            <h3>서버 전송 0바이트</h3>
+            <p>마스킹 계산은 100% 브라우저 JavaScript로만 합니다. 이 페이지에는 <code>fetch</code>, <code>XMLHttpRequest</code>, <code>sendBeacon</code>, <code>WebSocket</code> 코드가 한 줄도 없습니다.</p>
+          </article>
+          <article class="card">
+            <h3>CSP로 외부 연결 자체를 차단</h3>
+            <p>페이지에 <code>default-src 'none'</code> · <code>connect-src 'none'</code> · <code>form-action 'none'</code> 보안 정책을 선언해, 코드 실수로도 외부 전송이 불가능합니다.</p>
+          </article>
+          <article class="card">
+            <h3>원문 저장 0 · 로그 0 · DB 0</h3>
+            <p>입력 원문은 현재 탭 메모리에만 있습니다. 서버·DB·로그가 없어 저장할 곳이 없습니다. 새로고침하거나 탭을 닫으면 즉시 사라집니다.</p>
+          </article>
+          <article class="card">
+            <h3>가입·쿠키·트래커·광고 0</h3>
+            <p>로그인도, 쿠키도, 분석 도구도 없습니다. localStorage에는 방문·실행 횟수와 시각만 남기며, 사용자가 직접 지울 수 있습니다.</p>
+          </article>
+          <article class="card">
+            <h3>수집 기능 없음</h3>
+            <p><strong>개인정보·익명 집계·피드백을 수집하지 않습니다.</strong> 이메일·피드백 폼도 없고, 방문 분석 도구·서버 카운터도 없습니다.</p>
+          </article>
+        </div>
+        <div class="verify-box">
+          <h3>직접 확인하는 방법</h3>
+          <ol>
+            <li>브라우저 개발자 도구(F12)의 <strong>Network</strong> 탭을 엽니다.</li>
+            <li>위 도구에서 샘플을 불러오거나 직접 붙여넣고 <strong>개인정보 마스킹</strong>을 누릅니다.</li>
+            <li>새로 생긴 네트워크 요청이 <strong>0개</strong>인지 확인합니다. 페이지 소스에서 <code>fetch</code>를 검색해도 찾을 수 없습니다.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="experiment" aria-labelledby="experiment-title">
+      <div class="wrap">
+        <h2 id="experiment-title">공개 안내</h2>
+        <p class="section-lead">SafePaste는 가입·결제·광고 없이 무료로 공개된 도구입니다. 개인정보·익명 집계·피드백을 수집하지 않습니다.</p>
+        <div class="cards-3">
+          <article class="card stat-card">
+            <p class="stat-label">개인정보 수집</p>
+            <p class="stat-value">0</p>
+            <p>이메일·피드백·익명 집계를 포함해 수집하는 항목이 없습니다.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-label">서버 전송</p>
+            <p class="stat-value">0 B</p>
+            <p>입력·결과 원문은 브라우저 밖으로 나가지 않습니다.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-label">이용 비용</p>
+            <p class="stat-value">0원</p>
+            <p>무료이며 결제·구독·광고가 없습니다.</p>
+          </article>
+        </div>
+        <p class="micro-note">방문·실행 횟수는 이 브라우저 localStorage에만 남으며 어디에도 전송·집계되지 않습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>SafePaste</strong> — 무료 공개 · 2026-12-23</p>
+      <p>개인정보·익명 집계·피드백 수집 0 · 외부 요청 0 · 결제·광고 없음</p>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  "use strict";
+
+/**
+ * SafePaste(세이프페이스트) 마스킹 엔진 — 100% 브라우저 로컬 순수 함수.
+ *
+ * - 네트워크 호출 없음: 이 모듈은 어떤 네트워크 요청 API도 사용하지 않는다.
+ * - 입력 원문은 어디에도 저장/전송되지 않는다. 호출자가 메모리에서만 사용한다.
+ * - 같은 원문 값은 같은 토큰([TYPE_n])으로 일관 치환한다.
+ * - 모든 규칙은 멱등(idempotent): 마스킹 결과를 다시 마스킹해도 토큰이 변하지 않는다.
+ *
+ * 실험: 사업실험 A안 (seq 1752) · 브라우저 로컬 처리 · Zero-PII.
+ */
+
+const MASK_ENGINE_VERSION = "0.1.0";
+
+const TOKEN_PATTERN_SOURCE = "\\[[A-Z][A-Z0-9_]*_\\d+\\]";
+
+/**
+ * 마스킹 규칙 목록.
+ * replace(match, groups, ctx) → 치환 문자열.
+ * ctx.token(type, originalValue) → `[TYPE_n]` (같은 값이면 같은 토큰, occurrences 증가).
+ */
+const RULES = [
+  {
+    id: "private_key",
+    type: "PRIVATE_KEY",
+    label: "PEM 개인키 블록",
+    hint: "-----BEGIN … PRIVATE KEY----- ~ -----END … 블록 전체",
+    defaultOn: true,
+    regex: /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
+    replace: (m, _g, ctx) => ctx.token("PRIVATE_KEY", m),
+  },
+  {
+    id: "auth_header",
+    type: "TOKEN",
+    label: "Authorization 헤더 토큰",
+    hint: "Authorization: Bearer … / Basic …",
+    defaultOn: true,
+    regex: /\b(Authorization\s*[:=]\s*)(Bearer|Basic)\s+([A-Za-z0-9._~+/=-]{8,})/gi,
+    replace: (_m, g, ctx) => `${g[0]}${g[1]} ${ctx.token("TOKEN", g[2])}`,
+  },
+  {
+    id: "jwt",
+    type: "JWT",
+    label: "JWT 토큰",
+    hint: "eyJ… . eyJ… . 서명 형식",
+    defaultOn: true,
+    regex: /\beyJ[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\b/g,
+    replace: (m, _g, ctx) => ctx.token("JWT", m),
+  },
+  {
+    id: "cloud_keys",
+    type: "API_KEY",
+    label: "클라우드·API 키",
+    hint: "AWS AKIA/ASIA · GitHub ghp_/github_pat_ · OpenAI sk- · Slack xox?- · Google AIza",
+    defaultOn: true,
+    regex:
+      /\b(?:(?:AKIA|ASIA)[0-9A-Z]{16}|(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(?:proj-)?[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,})\b/g,
+    replace: (m, _g, ctx) => ctx.token("API_KEY", m),
+  },
+  {
+    id: "key_value_secret",
+    type: "SECRET",
+    label: "비밀번호·토큰 값 (영문 키)",
+    hint: "password=… / token: … / api_key: … / client_secret=…",
+    defaultOn: true,
+    regex:
+      /(["']?\b(?:password|passwd|pwd|user[_-]?pw|db[_-]?pass|secret|api[_-]?key|apikey|access[_-]?token|refresh[_-]?token|auth[_-]?token|token|client[_-]?secret|private[_-]?key|session[_-]?id|sessionid)\b["']?\s*[:=]\s*)(["']?)(?!\[[A-Z][A-Z0-9_]*_\d+\])([^\s"'&,;{}<>]{4,})\2/gi,
+    replace: (_m, g, ctx) => `${g[0]}${g[1]}${ctx.token("SECRET", g[2])}${g[1]}`,
+  },
+  {
+    id: "key_value_secret_ko",
+    type: "SECRET",
+    label: "비밀번호·토큰 값 (한글 키)",
+    hint: "비밀번호=… / 비번: … / 토큰=… / 인증키: …",
+    defaultOn: true,
+    regex:
+      /((?:비밀번호|비번|패스워드|암호|시크릿|인증키|접근\s*토큰|토큰)\s*[:=：]\s*)(["']?)(?!\[[A-Z][A-Z0-9_]*_\d+\])([^\s"'&,;{}<>]{4,})\2/g,
+    replace: (_m, g, ctx) => `${g[0]}${g[1]}${ctx.token("SECRET", g[2])}${g[1]}`,
+  },
+  {
+    id: "rrn",
+    type: "RRN",
+    label: "주민등록번호",
+    hint: "YYMMDD-[1-8]XXXXXX (외국인 5~8 포함)",
+    defaultOn: true,
+    regex: /\b\d{6}[- ][1-8]\d{6}\b/g,
+    replace: (m, _g, ctx) => ctx.token("RRN", m),
+  },
+  {
+    id: "card",
+    type: "CARD",
+    label: "카드번호",
+    hint: "16자리(4-4-4-4 또는 연속) · Amex 15자리",
+    defaultOn: true,
+    regex: /\b3[47]\d{2}[- ]?\d{6}[- ]?\d{5}\b|\b(?:\d{4}[- ]?){3}\d{4}\b/g,
+    replace: (m, _g, ctx) => ctx.token("CARD", m),
+  },
+  {
+    id: "biz_no",
+    type: "BIZ_NO",
+    label: "사업자등록번호",
+    hint: "XXX-XX-XXXXX",
+    defaultOn: true,
+    regex: /\b\d{3}-\d{2}-\d{5}\b/g,
+    replace: (m, _g, ctx) => ctx.token("BIZ_NO", m),
+  },
+  {
+    id: "phone",
+    type: "PHONE",
+    label: "전화번호",
+    hint: "휴대폰(010/011/016~019) · 유선(02~06x, 070) · +82",
+    defaultOn: true,
+    regex:
+      /(?:\+82[- .]?1[016789][- .]?\d{3,4}[- .]?\d{4}|\b01[016789][- .]?\d{3,4}[- .]?\d{4}\b|\b0(?:[2-6][0-9]?|70)[- .]\d{3,4}[- .]\d{4}\b)/g,
+    replace: (m, _g, ctx) => ctx.token("PHONE", m),
+  },
+  {
+    id: "email",
+    type: "EMAIL",
+    label: "이메일",
+    hint: "id@domain.tld",
+    defaultOn: true,
+    regex: /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g,
+    replace: (m, _g, ctx) => ctx.token("EMAIL", m),
+  },
+  {
+    id: "account",
+    type: "ACCOUNT",
+    label: "계좌번호",
+    hint: "은행명 뒤 번호 · 하이픈 3~4단(총 10~16자리 숫자)",
+    defaultOn: true,
+    // 1) 은행명·계좌 키워드 뒤 숫자  2) 하이픈 3~4단 구조(총 10~16자리 숫자만)
+    apply(text, ctx) {
+      const contextRe =
+        /((?:은행|뱅크|계좌|입금|이체|account)\s*(?:번호)?\s*[:：]?\s*)(\d[\d-]{8,}\d)/gi;
+      let out = text.replace(contextRe, (m, prefix, num) => {
+        const digits = num.replace(/\D/g, "");
+        if (digits.length < 10 || digits.length > 16) return m;
+        return `${prefix}${ctx.token("ACCOUNT", num)}`;
+      });
+      const standaloneRe = /\b\d{2,6}-\d{2,6}-\d{2,8}(?:-\d{2,4})?\b/g;
+      out = out.replace(standaloneRe, (num) => {
+        const digits = num.replace(/\D/g, "");
+        if (digits.length < 10 || digits.length > 16) return num;
+        return ctx.token("ACCOUNT", num);
+      });
+      return out;
+    },
+  },
+  {
+    id: "ip",
+    type: "IP",
+    label: "IP 주소 (선택)",
+    hint: "IPv4 — 기본 꺼짐, 켜면 서버·클라이언트 IP 모두 가림",
+    defaultOn: false,
+    regex:
+      /\b(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\b/g,
+    replace: (m, _g, ctx) => ctx.token("IP", m),
+  },
+];
+
+const DEFAULT_ENABLED_RULE_IDS = RULES.filter((r) => r.defaultOn).map((r) => r.id);
+
+/** 규칙 적용 순서대로 표현식이 있으면 정규식 치환, 아니면 apply() 호출. */
+function applyRule(text, rule, ctx) {
+  if (typeof rule.apply === "function") return rule.apply(text, ctx);
+  return text.replace(rule.regex, (match, ...rest) => {
+    const groups = rest.slice(0, -2); // offset, string 제외
+    return rule.replace(match, groups, ctx);
+  });
+}
+
+function createCtx() {
+  /** @type {Map<string, Map<string, string>>} */
+  const maps = new Map();
+  /** @type {Map<string, number>} */
+  const counts = new Map();
+  /** @type {{type: string, token: string, value: string}[]} */
+  const findings = [];
+
+  return {
+    token(type, value) {
+      let typeMap = maps.get(type);
+      if (!typeMap) {
+        typeMap = new Map();
+        maps.set(type, typeMap);
+      }
+      counts.set(type, (counts.get(type) || 0) + 1);
+      let token = typeMap.get(value);
+      if (!token) {
+        token = `[${type}_${typeMap.size + 1}]`;
+        typeMap.set(value, token);
+        findings.push({ type, token, value });
+      }
+      return token;
+    },
+    findings() {
+      return findings.slice();
+    },
+    counts() {
+      return Object.fromEntries(counts);
+    },
+  };
+}
+
+function nowMs() {
+  if (typeof performance !== "undefined" && typeof performance.now === "function") {
+    return performance.now();
+  }
+  return Date.now();
+}
+
+/**
+ * 여러 규칙이 같은 TYPE을 공유할 때(예: 영문/한글 비밀번호 키 → SECRET),
+ * 토큰 번호를 본문에 처음 나타난 순서대로 다시 매긴다. 결과는 여전히 멱등이다.
+ */
+function renumberTokensByAppearance(text, findings) {
+  /** @type {Map<string, string[]>} type -> old tokens in appearance order */
+  const perType = new Map();
+  /** @type {string[]} unique old tokens in appearance order */
+  const appearance = [];
+  text.replace(/\[([A-Z][A-Z0-9_]*)_\d+\]/g, (m, type) => {
+    if (!perType.has(type)) perType.set(type, []);
+    const arr = perType.get(type);
+    if (!arr.includes(m)) {
+      arr.push(m);
+      appearance.push(m);
+    }
+    return m;
+  });
+
+  /** @type {Map<string, string>} old token -> new token */
+  const remap = new Map();
+  for (const [type, tokens] of perType) {
+    tokens.forEach((oldToken, i) => remap.set(oldToken, `[${type}_${i + 1}]`));
+  }
+
+  const output = text.replace(/\[([A-Z][A-Z0-9_]*)_\d+\]/g, (m) =>
+    remap.has(m) ? remap.get(m) : m
+  );
+  const position = new Map(appearance.map((t, i) => [t, i]));
+  const nextFindings = findings
+    .map((f) => ({
+      type: f.type,
+      token: remap.has(f.token) ? remap.get(f.token) : f.token,
+      value: f.value,
+      _old: f.token,
+    }))
+    .sort((a, b) => (position.get(a._old) ?? Number.MAX_SAFE_INTEGER) - (position.get(b._old) ?? Number.MAX_SAFE_INTEGER))
+    .map(({ type, token, value }) => ({ type, token, value }));
+  return { output, findings: nextFindings };
+}
+
+/**
+ * 텍스트에서 개인정보·비밀값을 마스킹한다.
+ *
+ * @param {string} input 원문 텍스트 (브라우저 메모리에서만 처리)
+ * @param {{ rules?: string[] | Set<string> }} [options] 켜고 끌 규칙 id 목록 (기본: 기본 ON 규칙)
+ * @returns {{
+ *   output: string,
+ *   findings: {type: string, token: string, value: string}[],
+ *   counts: Record<string, number>,
+ *   stats: { totalOccurrences: number, uniqueValues: number, charsIn: number, charsOut: number, durationMs: number }
+ * }}
+ */
+function maskText(input, options = {}) {
+  const source = String(input ?? "");
+  const enabled = new Set(
+    options.rules === undefined || options.rules === null
+      ? DEFAULT_ENABLED_RULE_IDS
+      : options.rules
+  );
+  const ctx = createCtx();
+  const t0 = nowMs();
+  let text = source;
+  for (const rule of RULES) {
+    if (!enabled.has(rule.id)) continue;
+    text = applyRule(text, rule, ctx);
+  }
+  const durationMs = Math.round((nowMs() - t0) * 1000) / 1000;
+  const renumbered = renumberTokensByAppearance(text, ctx.findings());
+  const findings = renumbered.findings;
+  const counts = ctx.counts();
+  const totalOccurrences = Object.values(counts).reduce((a, b) => a + b, 0);
+  return {
+    output: renumbered.output,
+    findings,
+    counts,
+    stats: {
+      totalOccurrences,
+      uniqueValues: findings.length,
+      charsIn: source.length,
+      charsOut: text.length,
+      durationMs,
+    },
+  };
+}
+
+/**
+ * 세션 메모리의 findings(mapping)로 마스킹 결과를 원문으로 되돌린다.
+ * 매핑은 저장되지 않으며, 같은 세션의 메모리에만 존재한다.
+ */
+function unmaskText(masked, findings) {
+  const map = new Map();
+  for (const f of findings || []) {
+    if (f && typeof f.token === "string" && typeof f.value === "string") {
+      map.set(f.token, f.value);
+    }
+  }
+  if (map.size === 0) return String(masked ?? "");
+  return String(masked ?? "").replace(/\[[A-Z][A-Z0-9_]*_\d+\]/g, (t) =>
+    map.has(t) ? map.get(t) : t
+  );
+}
+
+/**
+ * 입력 전용 샘플 (전부 가상 데이터). 외부 URL·실제 개인정보 없음.
+ */
+const SAMPLES = [
+  {
+    id: "spring_log",
+    label: "스프링 부트 오류 로그",
+    text: `2026-12-23 09:14:02 ERROR [http-nio-8080-exec-7] c.k.portal.AuthController - 로그인 실패
+java.lang.IllegalArgumentException: invalid user
+    at com.kotra.portal.AuthController.login(AuthController.java:142)
+2026-12-23 09:14:02 WARN  c.k.portal.AuditLogger - failed login attempt for user kim.dev@example.com from 121.130.12.45
+2026-12-23 09:14:03 INFO  c.k.portal.MemberService - lookup member=900101-1234567 phone=010-1234-5678
+2026-12-23 09:14:05 DEBUG c.k.portal.TokenService - Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U`,
+  },
+  {
+    id: "sql_batch",
+    label: "SQL · 배치 쿼리",
+    text: `-- 월간 정산 배치 (2026-12-23)
+SELECT member_id, name, email, rrn_masked
+  FROM tb_member
+ WHERE phone = '010-9876-5432'
+   AND email = 'park.admin@example.com'
+   AND biz_no = '123-45-67890'
+   AND card_no = '4111-1111-1111-1111';
+-- 접속 정보: curl -H "Authorization: Bearer abcdef1234567890" api.example.com/v1/settlements?access_token=Zx9Qk2Lm8Pw3
+-- DB: jdbc:mariadb://10.20.30.40:3306/settlement?user=admin&password=Spring!2026`,
+  },
+  {
+    id: "customer_memo",
+    label: "고객 문의 메모",
+    text: `고객 문의 정리 (2026-12-23)
+- 문의자: 김OO / 010-2222-3333 / kim.customer@example.com
+- 주민등록번호: 850505-2345678
+- 환불 계좌: 국민은행 123456-78-901234 (예금주 김OO)
+- 결제 카드: 1234-5678-9012-3456
+- 사업자등록번호: 234-56-78901
+- 내부 메모: 비밀번호=admin1234! 임시 공유 링크 token=AbCdEf123456`,
+  },
+];
+
+/**
+ * SafePaste 로컬 전용 익명 카운터 — localStorage에만 기록하고 네트워크로는 아무것도 보내지 않는다.
+ *
+ * 저장 항목: 방문 횟수, 마스킹 실행 횟수, 최초/마지막 방문·실행 시각(ISO 문자열)뿐.
+ * 입력 원문·이메일·식별자·IP 등 개인정보는 저장하지 않는다.
+ * 외부 집계(방문·실행·재사용 수)는 오너 승인 후 별도 Zero-PII 집계 수단을 붙일 때까지 로컬에만 남는다.
+ */
+
+const STATS_KEY = "safepaste_local_stats_v1";
+
+function defaultStats() {
+  return {
+    visits: 0,
+    runs: 0,
+    returning: false,
+    firstVisitAt: null,
+    lastVisitAt: null,
+    lastRunAt: null,
+  };
+}
+
+function safeStorage(storage) {
+  return storage || (typeof localStorage !== "undefined" ? localStorage : null);
+}
+
+function readStats(storage) {
+  const s = safeStorage(storage);
+  const base = defaultStats();
+  if (!s) return base;
+  try {
+    const raw = s.getItem(STATS_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return base;
+    return {
+      ...base,
+      visits: Number.isFinite(parsed.visits) ? parsed.visits : 0,
+      runs: Number.isFinite(parsed.runs) ? parsed.runs : 0,
+      returning: Boolean(parsed.returning),
+      firstVisitAt: typeof parsed.firstVisitAt === "string" ? parsed.firstVisitAt : null,
+      lastVisitAt: typeof parsed.lastVisitAt === "string" ? parsed.lastVisitAt : null,
+      lastRunAt: typeof parsed.lastRunAt === "string" ? parsed.lastRunAt : null,
+    };
+  } catch {
+    return base;
+  }
+}
+
+function writeStats(storage, stats) {
+  const s = safeStorage(storage);
+  if (!s) return;
+  try {
+    s.setItem(STATS_KEY, JSON.stringify(stats));
+  } catch {
+    /* 저장소가 꺼져 있어도 도구 동작에는 영향 없음 */
+  }
+}
+
+/** 페이지 방문 1회 기록. 이미 방문한 적이 있으면 returning=true(=재방문/재사용 신호). */
+function recordVisit(storage, nowIso) {
+  const now = nowIso || new Date().toISOString();
+  const prev = readStats(storage);
+  const next = {
+    ...prev,
+    visits: prev.visits + 1,
+    returning: prev.visits > 0,
+    firstVisitAt: prev.firstVisitAt || now,
+    lastVisitAt: now,
+  };
+  writeStats(storage, next);
+  return next;
+}
+
+/** 마스킹 실행 1회 기록. */
+function recordRun(storage, nowIso) {
+  const now = nowIso || new Date().toISOString();
+  const prev = readStats(storage);
+  const next = { ...prev, runs: prev.runs + 1, lastRunAt: now };
+  writeStats(storage, next);
+  return next;
+}
+
+/** 로컬 기록 전체 삭제(사용자가 직접 누를 때만). */
+function clearStats(storage) {
+  const s = safeStorage(storage);
+  if (!s) return;
+  try {
+    s.removeItem(STATS_KEY);
+  } catch {
+    /* noop */
+  }
+}
+
+/**
+ * SafePaste UI 글루 — 브라우저 로컬 전용.
+ * 이 파일에는 네트워크 호출이 없다. 페이지 CSP의 connect-src 'none'이 외부 연결을 한 번 더 차단한다.
+ */
+
+const $ = (id) => document.getElementById(id);
+
+const els = {
+  src: $("src-text"),
+  out: $("out-text"),
+  srcCount: $("src-count"),
+  outCount: $("out-count"),
+  ruleList: $("rule-list"),
+  btnMask: $("btn-mask"),
+  btnReset: $("btn-reset"),
+  btnCopy: $("btn-copy"),
+  btnDownload: $("btn-download"),
+  btnUnmask: $("btn-unmask"),
+  resultStats: $("result-stats"),
+  findingsPanel: $("findings-panel"),
+  findingsBody: $("findings-body"),
+  localStats: $("local-stats"),
+  btnClearStats: $("btn-clear-stats"),
+};
+
+/** 마지막 실행 결과 — 탭 메모리에만 존재한다. */
+let lastResult = null;
+let autoTimer = null;
+
+function enabledRuleIds() {
+  return RULES.filter((r) => {
+    const cb = els.ruleList.querySelector(`input[data-rule="${r.id}"]`);
+    return cb ? cb.checked : r.defaultOn;
+  }).map((r) => r.id);
+}
+
+function renderRules() {
+  for (const rule of RULES) {
+    const label = document.createElement("label");
+    label.className = "rule-item";
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = rule.defaultOn;
+    cb.dataset.rule = rule.id;
+    cb.addEventListener("change", () => runMask(false));
+    const text = document.createElement("span");
+    const name = document.createElement("span");
+    name.className = "rule-label";
+    name.textContent = rule.label;
+    const hint = document.createElement("span");
+    hint.className = "rule-hint";
+    hint.textContent = rule.hint;
+    text.append(name, hint);
+    label.append(cb, text);
+    els.ruleList.append(label);
+  }
+}
+
+function setEmptyStats(message) {
+  els.resultStats.textContent = message;
+  els.resultStats.classList.add("is-empty");
+}
+
+function setActiveStats(message) {
+  els.resultStats.textContent = message;
+  els.resultStats.classList.remove("is-empty");
+}
+
+function renderFindings(findings) {
+  els.findingsBody.replaceChildren();
+  if (!findings.length) {
+    const p = document.createElement("p");
+    p.className = "findings-empty";
+    p.textContent = "치환된 민감정보가 없습니다.";
+    els.findingsBody.append(p);
+    return;
+  }
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  for (const title of ["토큰", "유형", "원문(세션 메모리)"] ) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = title;
+    headRow.append(th);
+  }
+  thead.append(headRow);
+  const tbody = document.createElement("tbody");
+  for (const f of findings) {
+    const tr = document.createElement("tr");
+    const tdToken = document.createElement("td");
+    const codeToken = document.createElement("code");
+    codeToken.textContent = f.token;
+    tdToken.append(codeToken);
+    const tdType = document.createElement("td");
+    tdType.textContent = f.type;
+    const tdValue = document.createElement("td");
+    const codeValue = document.createElement("code");
+    const value = f.value.length > 48 ? `${f.value.slice(0, 45)}…` : f.value;
+    codeValue.textContent = value;
+    tdValue.append(codeValue);
+    tr.append(tdToken, tdType, tdValue);
+    tbody.append(tr);
+  }
+  table.append(thead, tbody);
+  els.findingsBody.append(table);
+}
+
+function updateCharCounts() {
+  els.srcCount.textContent = `${els.src.value.length.toLocaleString("ko-KR")}자`;
+  els.outCount.textContent = `${els.out.value.length.toLocaleString("ko-KR")}자`;
+}
+
+function renderLocalStats() {
+  const s = readStats();
+  const visitText = s.visits ? `${s.visits}회${s.returning ? " (재방문)" : ""}` : "–";
+  const runText = s.runs ? `${s.runs}회` : "–";
+  els.localStats.textContent = `이 브라우저 누적: 방문 ${visitText} · 마스킹 ${runText} — localStorage에만 기록, 서버 전송 없음`;
+}
+
+function runMask(countRun) {
+  const input = els.src.value;
+  if (!input.trim()) {
+    lastResult = null;
+    els.out.value = "";
+    updateCharCounts();
+    setEmptyStats("아직 실행하지 않았습니다.");
+    renderFindings([]);
+    els.btnCopy.disabled = true;
+    els.btnDownload.disabled = true;
+    els.btnUnmask.disabled = true;
+    return;
+  }
+  const result = maskText(input, { rules: enabledRuleIds() });
+  lastResult = result;
+  els.out.value = result.output;
+  updateCharCounts();
+  const st = result.stats;
+  setActiveStats(
+    `${st.totalOccurrences}건 마스킹 · 고유 ${st.uniqueValues}개 · ${st.charsIn.toLocaleString("ko-KR")}→${st.charsOut.toLocaleString("ko-KR")}자 · ${st.durationMs}ms · 서버 전송 0바이트`
+  );
+  renderFindings(result.findings);
+  els.btnCopy.disabled = false;
+  els.btnDownload.disabled = false;
+  els.btnUnmask.disabled = result.findings.length === 0;
+  if (countRun) {
+    recordRun();
+    renderLocalStats();
+  }
+}
+
+function scheduleAutoMask() {
+  updateCharCounts();
+  if (autoTimer) clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    autoTimer = null;
+    runMask(false);
+  }, 180);
+}
+
+async function copyOutput() {
+  const text = els.out.value;
+  if (!text) return;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+    } else {
+      els.out.focus();
+      els.out.select();
+      document.execCommand("copy");
+    }
+    const prev = els.resultStats.textContent;
+    setActiveStats("복사했습니다. 이제 안전하게 붙여넣으세요.");
+    setTimeout(() => setActiveStats(prev), 1800);
+  } catch {
+    setActiveStats("복사 권한이 없습니다. 결과 칸에서 직접 선택해 복사하세요.");
+  }
+}
+
+function downloadOutput() {
+  const text = els.out.value;
+  if (!text) return;
+  const blow = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blow);
+  const a = document.createElement("a");
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  a.href = url;
+  a.download = `safepaste-masked-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.txt`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function unmaskOutput() {
+  if (!lastResult || !lastResult.findings.length) return;
+  els.out.value = unmaskText(lastResult.output, lastResult.findings);
+  updateCharCounts();
+  setActiveStats("세션 메모리의 치환 내역으로 원문을 복원했습니다. 확인용으로만 쓰고 다시 복사하지 마세요.");
+}
+
+function resetAll() {
+  els.src.value = "";
+  els.out.value = "";
+  lastResult = null;
+  setEmptyStats("아직 실행하지 않았습니다.");
+  renderFindings([]);
+  updateCharCounts();
+  els.btnCopy.disabled = true;
+  els.btnDownload.disabled = true;
+  els.btnUnmask.disabled = true;
+}
+
+function loadSample(id, evt) {
+  const sample = SAMPLES.find((s) => s.id === id);
+  if (!sample) return;
+  els.src.value = sample.text;
+  updateCharCounts();
+  runMask(true);
+  if (evt && typeof evt.preventDefault === "function") evt.preventDefault();
+}
+
+function init() {
+  renderRules();
+  recordVisit();
+  renderLocalStats();
+  resetAll();
+
+  els.src.addEventListener("input", scheduleAutoMask);
+  els.btnMask.addEventListener("click", () => runMask(true));
+  els.btnReset.addEventListener("click", resetAll);
+  els.btnCopy.addEventListener("click", copyOutput);
+  els.btnDownload.addEventListener("click", downloadOutput);
+  els.btnUnmask.addEventListener("click", unmaskOutput);
+  els.btnClearStats.addEventListener("click", () => {
+    clearStats();
+    renderLocalStats();
+  });
+
+  for (const btn of document.querySelectorAll("[data-sample]")) {
+    btn.addEventListener("click", (evt) => loadSample(btn.dataset.sample, evt));
+  }
+
+  document.documentElement.dataset.appVersion = MASK_ENGINE_VERSION;
+  if (typeof console !== "undefined" && console.info) {
+    console.info(`[SafePaste] 로컬 전용 v${MASK_ENGINE_VERSION} · 서버 전송 없음 (CSP connect-src 'none')`);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="index, follow" />
+  <title>SafePaste — AI에 붙여넣기 전 개인정보 즉시 마스킹</title>
+  <meta name="description" content="로그·SQL·문서에 섞인 주민등록번호, 전화번호, 계좌번호, 카드번호, API 키를 100% 브라우저 안에서 즉시 마스킹합니다. 입력 내용은 서버로 0바이트도 전송되지 않습니다." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#tool">도구로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="SafePaste 홈">
+        <img src="favicon.svg" alt="" width="28" height="28" />
+        <span class="brand-name">SafePaste</span>
+        <span class="brand-sub">세이프페이스트</span>
+      </a>
+      <nav class="site-nav" aria-label="주요 섹션">
+        <a href="#tool">마스킹 도구</a>
+        <a href="#how">작동 방식</a>
+        <a href="#rules">감지 항목</a>
+        <a href="#privacy">Zero-PII</a>
+        <a href="#experiment">공개 안내</a>
+      </nav>
+      <span class="pill pill-safe">무료 공개 · 수집 없음</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Zero-PII · 100% 브라우저 로컬 처리</p>
+          <h1>AI에 붙여넣기 전에,<br /><span class="hl">개인정보부터 가리세요.</span></h1>
+          <p class="lead">
+            로그·SQL·문서에 섞인 주민등록번호, 전화번호, 계좌번호, 카드번호, API 키를
+            브라우저 안에서 1초 만에 마스킹합니다.
+            입력한 내용은 <strong>서버로 0바이트도 전송되지 않습니다.</strong>
+          </p>
+          <p class="limit-note" role="note">
+            <strong>붙여넣기 전 1차 필터, 최종 확인은 본인</strong>
+            — 자동 감지는 보조 수단입니다. 공유·붙여넣기 전에 결과를 직접 확인하세요.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#tool">지금 바로 마스킹하기</a>
+            <a class="btn btn-ghost btn-lg" href="#privacy">Zero-PII 작동 방식</a>
+          </div>
+          <ul class="trust-badges" aria-label="핵심 보장">
+            <li><strong>서버 전송 0바이트</strong><span>CSP connect-src 'none'</span></li>
+            <li><strong>가입 없음 · 무료</strong><span>결제·광고 없음</span></li>
+            <li><strong>트래커 0 · 쿠키 0</strong><span>입력 원문 저장 0</span></li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="Zero-PII 요약">
+          <div class="hero-card-head">
+            <span class="dot" aria-hidden="true"></span>
+            <span>브라우저 밖으로 나가는 것: <strong>없음</strong></span>
+          </div>
+          <ol class="flow">
+            <li><span class="flow-num">1</span><div><strong>붙여넣기</strong><p>원본 로그·쿼리·메모를 입력 칸에 붙입니다.</p></div></li>
+            <li><span class="flow-num">2</span><div><strong>로컬 마스킹</strong><p>브라우저 JS가 민감값을 <code>[TYPE_n]</code> 토큰으로 바꿉니다.</p></div></li>
+            <li><span class="flow-num">3</span><div><strong>복사·다운로드</strong><p>정제된 텍스트를 AI·이슈·동료에게 안전하게 공유합니다.</p></div></li>
+          </ol>
+          <p class="hero-card-foot">네트워크 탭을 열어 두고 눌러 보세요. 요청은 <strong>0개</strong>입니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="usecase-title">
+      <div class="wrap">
+        <h2 id="usecase-title">이런 순간에 씁니다</h2>
+        <div class="cards-3">
+          <article class="card">
+            <h3>SI·SM 개발자</h3>
+            <p>운영 에러 로그를 ChatGPT·이슈 트래커에 붙이기 전에, 사용자 정보와 토큰을 먼저 가립니다.</p>
+            <p class="card-tag">스프링 로그 · 스택트레이스 · Authorization</p>
+          </article>
+          <article class="card">
+            <h3>운영·DBA 담당자</h3>
+            <p>운영 DB 조회 결과와 배치 쿼리를 공유할 때 주민번호·계좌·카드번호를 즉시 정리합니다.</p>
+            <p class="card-tag">SQL 결과 · 배치 로그 · 접속 문자열</p>
+          </article>
+          <article class="card">
+            <h3>사무·관리 담당자</h3>
+            <p>고객 문의 메모, 정산 메모, 거래처 정보를 외부 도구에 옮기기 전에 민감값을 지웁니다.</p>
+            <p class="card-tag">문의 메모 · 정산표 · 거래처 연락처</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tool" id="tool" aria-labelledby="tool-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">바로 사용 — 설치·가입 없음</p>
+            <h2 id="tool-title">마스킹 도구</h2>
+          </div>
+          <p class="tool-privacy-note">
+            <span class="pill pill-safe">로컬 전용</span>
+            아래 모든 처리는 이 브라우저 탭 안에서만 일어납니다.
+          </p>
+        </div>
+
+        <noscript>
+          <p class="notice">이 도구는 JavaScript가 필요합니다. 모든 처리는 브라우저에서만 일어나며 서버로 아무것도 보내지 않습니다.</p>
+        </noscript>
+
+        <div class="preset-bar" role="group" aria-label="샘플 불러오기">
+          <span class="preset-label">샘플 불러오기 (모두 가상 데이터):</span>
+          <button type="button" class="btn btn-chip" data-sample="spring_log">스프링 부트 오류 로그</button>
+          <button type="button" class="btn btn-chip" data-sample="sql_batch">SQL · 배치 쿼리</button>
+          <button type="button" class="btn btn-chip" data-sample="customer_memo">고객 문의 메모</button>
+        </div>
+
+        <fieldset class="rules-panel">
+          <legend>감지 규칙 <span class="legend-sub">(기본 12종 자동 + IP 선택)</span></legend>
+          <div id="rule-list" class="rule-list"></div>
+        </fieldset>
+
+        <div class="tool-grid">
+          <div class="pane">
+            <div class="pane-head">
+              <label for="src-text">원본 텍스트</label>
+              <span id="src-count" class="char-count">0자</span>
+            </div>
+            <textarea id="src-text" class="text-area" rows="16" spellcheck="false" autocomplete="off"
+              placeholder="로그·SQL·문서를 여기에 붙여넣으세요. 입력한 내용은 서버로 전송되지 않습니다."></textarea>
+            <div class="pane-actions">
+              <button type="button" id="btn-mask" class="btn btn-primary">개인정보 마스킹 ▸</button>
+              <button type="button" id="btn-reset" class="btn btn-ghost">초기화</button>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-head">
+              <label for="out-text">마스킹 결과</label>
+              <span id="out-count" class="char-count">0자</span>
+            </div>
+            <textarea id="out-text" class="text-area" rows="16" readonly spellcheck="false"
+              placeholder="마스킹 결과가 여기에 표시됩니다."></textarea>
+            <div class="pane-actions">
+              <button type="button" id="btn-copy" class="btn btn-primary-soft" disabled>복사</button>
+              <button type="button" id="btn-download" class="btn btn-ghost" disabled>.txt 다운로드</button>
+              <button type="button" id="btn-unmask" class="btn btn-ghost" disabled>세션 내 원복</button>
+            </div>
+            <p id="result-stats" class="result-stats" aria-live="polite">아직 실행하지 않았습니다.</p>
+            <details id="findings-panel" class="findings">
+              <summary>치환 내역 <span class="summary-sub">(이 탭 메모리에만 존재 · 저장 안 함)</span></summary>
+              <div id="findings-body" class="findings-body"></div>
+            </details>
+          </div>
+        </div>
+
+        <p class="limit-note" role="note">
+          <strong>붙여넣기 전 1차 필터, 최종 확인은 본인</strong>
+          — 자동 감지 규칙이 놓친 값이 있을 수 있으니, 복사·공유 전 결과를 꼭 직접 확인하세요.
+        </p>
+
+        <div class="local-stats-row">
+          <p id="local-stats" class="local-stats">이 브라우저 누적: 방문 – · 마스킹 –회 — localStorage에만 기록, 서버 전송 없음</p>
+          <button type="button" id="btn-clear-stats" class="btn btn-link">로컬 기록 지우기</button>
+        </div>
+        <p class="micro-note">
+          입력 원문은 저장하지 않습니다. 새로고침하면 사라집니다. localStorage에는 방문·실행 횟수와 시각만 남습니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">3단계로 끝납니다</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>붙여넣기</h3>
+            <p>공유하려는 로그·SQL·문서를 왼쪽 입력 칸에 그대로 붙입니다. 샘플 버튼으로 바로 체험할 수도 있습니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>마스킹 실행</h3>
+            <p>브라우저 안의 규칙 엔진이 주민번호·전화·계좌·카드·토큰 등을 <code>[RRN_1]</code> 같은 일관 토큰으로 바꿉니다.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>복사·다운로드</h3>
+            <p>정제된 결과를 원클릭으로 복사하거나 .txt로 내려받아 AI·이슈·메일로 안전하게 공유합니다.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="rules" aria-labelledby="rules-title">
+      <div class="wrap">
+        <h2 id="rules-title">무엇을 가리나요</h2>
+        <p class="section-lead">한국 업무 문서에서 자주 섞이는 12종을 기본으로 감지하고, IP 주소는 선택으로 켭니다. 같은 값은 같은 번호의 토큰으로 바뀌어 문맥이 유지됩니다.</p>
+        <div class="table-wrap">
+          <table class="rules-table">
+            <thead>
+              <tr><th scope="col">감지 항목</th><th scope="col">예시 입력</th><th scope="col">결과 토큰</th><th scope="col">기본</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>주민등록번호</td><td><code>900101-1234567</code></td><td><code>[RRN_1]</code></td><td>켜짐</td></tr>
+              <tr><td>전화번호</td><td><code>010-1234-5678</code> · <code>02-123-4567</code> · <code>+82 10-1234-5678</code></td><td><code>[PHONE_1]</code></td><td>켜짐</td></tr>
+              <tr><td>이메일</td><td><code>kim.dev@example.com</code></td><td><code>[EMAIL_1]</code></td><td>켜짐</td></tr>
+              <tr><td>카드번호</td><td><code>4111-1111-1111-1111</code></td><td><code>[CARD_1]</code></td><td>켜짐</td></tr>
+              <tr><td>사업자등록번호</td><td><code>123-45-67890</code></td><td><code>[BIZ_NO_1]</code></td><td>켜짐</td></tr>
+              <tr><td>계좌번호</td><td><code>국민은행 123456-78-901234</code></td><td><code>[ACCOUNT_1]</code></td><td>켜짐</td></tr>
+              <tr><td>비밀번호·토큰 값</td><td><code>password=Spring!2026</code> · <code>비밀번호=admin1234!</code></td><td><code>[SECRET_1]</code></td><td>켜짐</td></tr>
+              <tr><td>Authorization 헤더</td><td><code>Authorization: Bearer abcdef1234567890</code></td><td><code>[TOKEN_1]</code></td><td>켜짐</td></tr>
+              <tr><td>JWT 토큰</td><td><code>eyJhbGciOiJIUzI1NiJ9.eyJ…</code></td><td><code>[JWT_1]</code></td><td>켜짐</td></tr>
+              <tr><td>클라우드·API 키</td><td><code>AKIA…</code> · <code>ghp_…</code> · <code>sk-…</code> · <code>AIza…</code></td><td><code>[API_KEY_1]</code></td><td>켜짐</td></tr>
+              <tr><td>PEM 개인키</td><td><code>-----BEGIN PRIVATE KEY----- …</code></td><td><code>[PRIVATE_KEY_1]</code></td><td>켜짐</td></tr>
+              <tr><td>IP 주소</td><td><code>121.130.12.45</code> · <code>10.20.30.40</code></td><td><code>[IP_1]</code></td><td>선택(기본 꺼짐)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <h2 id="privacy-title">Zero-PII — 말이 아니라 구조로 증명합니다</h2>
+        <div class="cards-2">
+          <article class="card">
+            <h3>서버 전송 0바이트</h3>
+            <p>마스킹 계산은 100% 브라우저 JavaScript로만 합니다. 이 페이지에는 <code>fetch</code>, <code>XMLHttpRequest</code>, <code>sendBeacon</code>, <code>WebSocket</code> 코드가 한 줄도 없습니다.</p>
+          </article>
+          <article class="card">
+            <h3>CSP로 외부 연결 자체를 차단</h3>
+            <p>페이지에 <code>default-src 'none'</code> · <code>connect-src 'none'</code> · <code>form-action 'none'</code> 보안 정책을 선언해, 코드 실수로도 외부 전송이 불가능합니다.</p>
+          </article>
+          <article class="card">
+            <h3>원문 저장 0 · 로그 0 · DB 0</h3>
+            <p>입력 원문은 현재 탭 메모리에만 있습니다. 서버·DB·로그가 없어 저장할 곳이 없습니다. 새로고침하거나 탭을 닫으면 즉시 사라집니다.</p>
+          </article>
+          <article class="card">
+            <h3>가입·쿠키·트래커·광고 0</h3>
+            <p>로그인도, 쿠키도, 분석 도구도 없습니다. localStorage에는 방문·실행 횟수와 시각만 남기며, 사용자가 직접 지울 수 있습니다.</p>
+          </article>
+          <article class="card">
+            <h3>수집 기능 없음</h3>
+            <p><strong>개인정보·익명 집계·피드백을 수집하지 않습니다.</strong> 이메일·피드백 폼도 없고, 방문 분석 도구·서버 카운터도 없습니다.</p>
+          </article>
+        </div>
+        <div class="verify-box">
+          <h3>직접 확인하는 방법</h3>
+          <ol>
+            <li>브라우저 개발자 도구(F12)의 <strong>Network</strong> 탭을 엽니다.</li>
+            <li>위 도구에서 샘플을 불러오거나 직접 붙여넣고 <strong>개인정보 마스킹</strong>을 누릅니다.</li>
+            <li>새로 생긴 네트워크 요청이 <strong>0개</strong>인지 확인합니다. 페이지 소스에서 <code>fetch</code>를 검색해도 찾을 수 없습니다.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="experiment" aria-labelledby="experiment-title">
+      <div class="wrap">
+        <h2 id="experiment-title">공개 안내</h2>
+        <p class="section-lead">SafePaste는 가입·결제·광고 없이 무료로 공개된 도구입니다. 개인정보·익명 집계·피드백을 수집하지 않습니다.</p>
+        <div class="cards-3">
+          <article class="card stat-card">
+            <p class="stat-label">개인정보 수집</p>
+            <p class="stat-value">0</p>
+            <p>이메일·피드백·익명 집계를 포함해 수집하는 항목이 없습니다.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-label">서버 전송</p>
+            <p class="stat-value">0 B</p>
+            <p>입력·결과 원문은 브라우저 밖으로 나가지 않습니다.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="stat-label">이용 비용</p>
+            <p class="stat-value">0원</p>
+            <p>무료이며 결제·구독·광고가 없습니다.</p>
+          </article>
+        </div>
+        <p class="micro-note">방문·실행 횟수는 이 브라우저 localStorage에만 남으며 어디에도 전송·집계되지 않습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>SafePaste</strong> — 무료 공개 · 2026-12-23</p>
+      <p>개인정보·익명 집계·피드백 수집 0 · 외부 요청 0 · 결제·광고 없음</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

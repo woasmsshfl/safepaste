@@ -1,0 +1,66 @@
+{
+  "product": "SafePaste",
+  "release": "v1.0.0",
+  "canonical_url": "https://safepaste-kr.pages.dev/",
+  "source_of_truth": "woasmsshfl/safepaste (main)",
+  "mirror": "woasmsshfl/agentpeerchat_relay experiments/biz-a (public/ + dist/safepaste.html)",
+  "generated_at": "2026-12-29T15:56:40Z",
+  "hash_algorithm": "sha256",
+  "hash_modes": {
+    "sha256_lf": "UTF-8 text, CRLF→LF normalized, then sha256",
+    "sha256_raw": "exact file bytes, sha256"
+  },
+  "site_files": {
+    "index.html": {
+      "bytes": 18625,
+      "sha256_lf": "1524dc375e3fd7b9b325f35a6fae505062360176f99eb7fe0f5a99e08dbf5b19",
+      "sha256_raw": "1524dc375e3fd7b9b325f35a6fae505062360176f99eb7fe0f5a99e08dbf5b19"
+    },
+    "styles.css": {
+      "bytes": 14580,
+      "sha256_lf": "9adab3d4a3615689bae32590a8a3c60661936e04bd9c76da0ebb38e62c741a94",
+      "sha256_raw": "9adab3d4a3615689bae32590a8a3c60661936e04bd9c76da0ebb38e62c741a94"
+    },
+    "mask-engine.js": {
+      "bytes": 12836,
+      "sha256_lf": "9dd6e18fca7778b06445bf0ad811e2429b2688d7ac061c416b95a38e00e803f8",
+      "sha256_raw": "9dd6e18fca7778b06445bf0ad811e2429b2688d7ac061c416b95a38e00e803f8"
+    },
+    "local-stats.js": {
+      "bytes": 2824,
+      "sha256_lf": "57067e4fc95e961b75e15ac09e68558859e8c3e0124212518213f4c7e2585301",
+      "sha256_raw": "57067e4fc95e961b75e15ac09e68558859e8c3e0124212518213f4c7e2585301"
+    },
+    "app.js": {
+      "bytes": 8480,
+      "sha256_lf": "268e292b68c853cee7001c68305ca74cf9a7e66fafa66c04fed521bf9259e80d",
+      "sha256_raw": "268e292b68c853cee7001c68305ca74cf9a7e66fafa66c04fed521bf9259e80d"
+    },
+    "favicon.svg": {
+      "bytes": 377,
+      "sha256_lf": "fa17bed239b45c7fdee3a27e1eb10388d329702d6061bbefdd4024dd1c9f8e7b",
+      "sha256_raw": "fa17bed239b45c7fdee3a27e1eb10388d329702d6061bbefdd4024dd1c9f8e7b"
+    },
+    "robots.txt": {
+      "bytes": 76,
+      "sha256_lf": "93ecdacdb9836ccf9353cc087baa47aadbe53563bb59b8f42d02a72bf678eae3",
+      "sha256_raw": "93ecdacdb9836ccf9353cc087baa47aadbe53563bb59b8f42d02a72bf678eae3"
+    },
+    "sitemap.xml": {
+      "bytes": 273,
+      "sha256_lf": "18e28e22fe2220b78deb69c36fae093c9ab6ad9accc3fa25b2541cb50889d274",
+      "sha256_raw": "18e28e22fe2220b78deb69c36fae093c9ab6ad9accc3fa25b2541cb50889d274"
+    },
+    "_headers": {
+      "bytes": 361,
+      "sha256_lf": "b7a61152d822090ddc00264d410f5163a85d32be742f4fd741c86f029a99a6c8",
+      "sha256_raw": "b7a61152d822090ddc00264d410f5163a85d32be742f4fd741c86f029a99a6c8"
+    }
+  },
+  "single_file": {
+    "name": "safepaste.html",
+    "bytes": 58247,
+    "sha256_lf": "34c765a06a2f162031b1c34179d0707da848e51ddfafc2d84f4f5dbd0a639634",
+    "sha256_raw": "34c765a06a2f162031b1c34179d0707da848e51ddfafc2d84f4f5dbd0a639634"
+  }
+}

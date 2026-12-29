@@ -39,6 +39,7 @@ SafePaste는 입력을 **브라우저 밖으로 0바이트도 보내지 않습�
 | `index.html`, `styles.css`, `mask-engine.js`, `app.js`, `local-stats.js`, `favicon.svg` | https://safepaste-kr.pages.dev/ 공개 배포와 같은 정적 파일 |
 | `robots.txt`, `sitemap.xml`, `_headers` | 검색 노출용 + 보안 헤더(CSP 등) |
 | `safepaste.html` | 위 파일들을 하나로 인라인한 단일 파일 빌드(로컬 실행용) |
+| `manifest.json` | 배포 파일별 SHA-256 해시(`sha256_lf` 정규화 LF · `sha256_raw` 원본 바이트) |
 
 ## 한계
 

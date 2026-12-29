@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://safepaste-kr.pages.dev/sitemap.xml
-# auto-deploy-test marker-1798532058

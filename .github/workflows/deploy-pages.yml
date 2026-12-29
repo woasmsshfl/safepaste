@@ -1,0 +1,50 @@
+name: Deploy to Cloudflare Pages
+
+# SafePaste auto-deploy (approved 2026-12-29).
+# Target path in woasmsshfl/safepaste: .github/workflows/deploy-pages.yml
+# Requires repository secrets:
+#   CLOUDFLARE_API_TOKEN  - Cloudflare API token with Account > Cloudflare Pages > Edit
+#   CLOUDFLARE_ACCOUNT_ID - Cloudflare account id (registered 2026-12-29)
+# Until CLOUDFLARE_API_TOKEN is registered the deploy step fails with a clear message.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: safepaste-pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble dist (site files only)
+        run: |
+          mkdir -p dist
+          cp index.html app.js mask-engine.js local-stats.js styles.css \
+             favicon.svg robots.txt sitemap.xml _headers dist/
+          ls -la dist
+
+      - name: Check deploy secrets
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          if [ -z "$CF_TOKEN" ]; then echo "::error::Missing repository secret CLOUDFLARE_API_TOKEN (Cloudflare Pages Edit)"; missing=1; fi
+          if [ -z "$CF_ACCOUNT" ]; then echo "::error::Missing repository secret CLOUDFLARE_ACCOUNT_ID"; missing=1; fi
+          exit $missing
+
+      - name: Deploy with wrangler
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=safepaste-kr --branch=main

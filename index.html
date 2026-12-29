@@ -37,9 +37,10 @@
         <a href="#how">작동 방식</a>
         <a href="#rules">감지 항목</a>
         <a href="#privacy">Zero-PII</a>
+        <a href="#faq">FAQ</a>
         <a href="#experiment">공개 안내</a>
       </nav>
-      <span class="pill pill-safe">무료 공개 · 수집 없음</span>
+      <span class="pill pill-safe">무료 공개 · Zero-PII</span>
     </div>
   </header>
 
@@ -64,21 +65,21 @@
           </div>
           <ul class="trust-badges" aria-label="핵심 보장">
             <li><strong>서버 전송 0바이트</strong><span>CSP connect-src 'none'</span></li>
-            <li><strong>가입 없음 · 무료</strong><span>결제·광고 없음</span></li>
-            <li><strong>트래커 0 · 쿠키 0</strong><span>입력 원문 저장 0</span></li>
+            <li><strong>가입 없음 · 무료</strong><span>결제 없음 · 광고는 정적 카드만</span></li>
+            <li><strong>서드파티 JS 0건</strong><span>입력 원문 저장 0</span></li>
           </ul>
         </div>
         <aside class="hero-card" aria-label="Zero-PII 요약">
           <div class="hero-card-head">
             <span class="dot" aria-hidden="true"></span>
-            <span>브라우저 밖으로 나가는 것: <strong>없음</strong></span>
+            <span>입력한 내용이 브라우저 밖으로 나가는 것: <strong>없음</strong></span>
           </div>
           <ol class="flow">
             <li><span class="flow-num">1</span><div><strong>붙여넣기</strong><p>원본 로그·쿼리·메모를 입력 칸에 붙입니다.</p></div></li>
             <li><span class="flow-num">2</span><div><strong>로컬 마스킹</strong><p>브라우저 JS가 민감값을 <code>[TYPE_n]</code> 토큰으로 바꿉니다.</p></div></li>
             <li><span class="flow-num">3</span><div><strong>복사·다운로드</strong><p>정제된 텍스트를 AI·이슈·동료에게 안전하게 공유합니다.</p></div></li>
           </ol>
-          <p class="hero-card-foot">네트워크 탭을 열어 두고 눌러 보세요. 요청은 <strong>0개</strong>입니다.</p>
+          <p class="hero-card-foot">네트워크 탭을 열어 두고 마스킹을 눌러 보세요. 요청은 <strong>0개</strong>입니다.</p>
         </aside>
       </div>
     </section>
@@ -120,7 +121,7 @@
         </div>
 
         <noscript>
-          <p class="notice">이 도구는 JavaScript가 필요합니다. 모든 처리는 브라우저에서만 일어나며 서버로 아무것도 보내지 않습니다.</p>
+          <p class="notice">이 도구는 JavaScript가 필요합니다. 모든 처리는 브라우저에서만 일어나며 입력한 내용을 서버로 보내지 않습니다.</p>
         </noscript>
 
         <div class="preset-bar" role="group" aria-label="샘플 불러오기">
@@ -248,16 +249,16 @@
             <p>페이지에 <code>default-src 'none'</code> · <code>connect-src 'none'</code> · <code>form-action 'none'</code> 보안 정책을 선언해, 코드 실수로도 외부 전송이 불가능합니다.</p>
           </article>
           <article class="card">
-            <h3>원문 저장 0 · 로그 0 · DB 0</h3>
-            <p>입력 원문은 현재 탭 메모리에만 있습니다. 서버·DB·로그가 없어 저장할 곳이 없습니다. 새로고침하거나 탭을 닫으면 즉시 사라집니다.</p>
+            <h3>입력 원문 저장 0 · 로그 0 · DB 0</h3>
+            <p>입력 원문은 현재 탭 메모리에만 있습니다. 입력 원문을 서버·DB·로그에 저장하지 않으며, 새로고침하거나 탭을 닫으면 즉시 사라집니다.</p>
           </article>
           <article class="card">
-            <h3>가입·쿠키·트래커·광고 0</h3>
-            <p>로그인도, 쿠키도, 분석 도구도 없습니다. localStorage에는 방문·실행 횟수와 시각만 남기며, 사용자가 직접 지울 수 있습니다.</p>
+            <h3>가입·쿠키·트래커 없음</h3>
+            <p>로그인도, 쿠키도, 서드파티 분석 스크립트도 없습니다. localStorage에는 방문·실행 횟수와 시각만 남기며, 사용자가 직접 지울 수 있습니다. 광고는 합법 범위에서 JS 없는 정적 카드로만 도입할 수 있습니다.</p>
           </article>
           <article class="card">
-            <h3>수집 기능 없음</h3>
-            <p><strong>개인정보·익명 집계·피드백을 수집하지 않습니다.</strong> 이메일·피드백 폼도 없고, 방문 분석 도구·서버 카운터도 없습니다.</p>
+            <h3>개인정보 없는 누적 접속수</h3>
+            <p><strong>입력 원문·이메일·식별자를 수집하지 않습니다.</strong> 운영 방침상 개인정보 없는 누적 접속수 집계(일별 버킷, 봇·알고리즘·사람 포함)와 JS 없는 합법 광고를 허용합니다. 현재 배포본은 <code>connect-src 'none'</code>을 유지하며 서버 엣지 집계는 아직 적용 전입니다. 이메일·피드백 폼은 없습니다.</p>
           </article>
         </div>
         <div class="verify-box">
@@ -271,15 +272,39 @@
       </div>
     </section>
 
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <div class="cards-2">
+          <article class="card">
+            <h3>SafePaste는 어떤 도구인가요?</h3>
+            <p>AI·이슈 트래커에 로그나 SQL 결과를 붙여넣기 전에 주민등록번호·전화번호·계좌·카드·토큰을 <code>[RRN_1]</code> 같은 일관 토큰으로 가려 주는 무료 브라우저 도구입니다.</p>
+          </article>
+          <article class="card">
+            <h3>입력한 내용은 서버로 전송되나요?</h3>
+            <p>아니요. 마스킹 계산은 100% 브라우저 로컬에서 처리되며, 입력 텍스트와 결과는 서버로 전송·저장되지 않습니다. 페이지는 CSP <code>connect-src 'none'</code>을 유지합니다.</p>
+          </article>
+          <article class="card">
+            <h3>접속수 집계나 광고가 있나요?</h3>
+            <p>운영 방침은 개인정보 없는 누적 접속수 집계(일별 버킷)와 JS 없는 합법 광고를 허용합니다. 현재 배포본은 서드파티 광고·분석 JS가 0건이고 입력 내용을 전송하지 않습니다.</p>
+          </article>
+          <article class="card">
+            <h3>무엇을 가려 주나요?</h3>
+            <p>주민등록번호·전화·이메일·카드·계좌·사업자번호·비밀번호·Authorization·JWT·API 키·PEM 개인키 12종을 기본 감지하고 IP 주소는 선택으로 켭니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-alt" id="experiment" aria-labelledby="experiment-title">
       <div class="wrap">
         <h2 id="experiment-title">공개 안내</h2>
-        <p class="section-lead">SafePaste는 가입·결제·광고 없이 무료로 공개된 도구입니다. 개인정보·익명 집계·피드백을 수집하지 않습니다.</p>
+        <p class="section-lead">SafePaste는 가입·결제 없이 무료로 공개된 도구입니다. 입력 원문·개인정보를 수집하지 않으며, 운영 방침상 개인정보 없는 누적 접속수 집계와 JS 없는 합법 광고를 허용합니다.</p>
         <div class="cards-3">
           <article class="card stat-card">
             <p class="stat-label">개인정보 수집</p>
             <p class="stat-value">0</p>
-            <p>이메일·피드백·익명 집계를 포함해 수집하는 항목이 없습니다.</p>
+            <p>이메일·피드백·식별 정보를 수집하지 않습니다. 개인정보 없는 누적 접속수 집계는 방침상 허용합니다.</p>
           </article>
           <article class="card stat-card">
             <p class="stat-label">서버 전송</p>
@@ -289,18 +314,18 @@
           <article class="card stat-card">
             <p class="stat-label">이용 비용</p>
             <p class="stat-value">0원</p>
-            <p>무료이며 결제·구독·광고가 없습니다.</p>
+            <p>무료이며 결제·구독이 없습니다. 광고는 JS 없는 정적 카드만 허용합니다.</p>
           </article>
         </div>
-        <p class="micro-note">방문·실행 횟수는 이 브라우저 localStorage에만 남으며 어디에도 전송·집계되지 않습니다.</p>
+        <p class="micro-note">현재 배포본에서 방문·실행 횟수는 이 브라우저 localStorage에만 남습니다. 개인정보 없는 누적 접속수 집계는 방침상 허용되어 있으나 아직 적용 전입니다.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-row">
-      <p><strong>SafePaste</strong> — 무료 공개 · 2026-12-23</p>
-      <p>개인정보·익명 집계·피드백 수집 0 · 외부 요청 0 · 결제·광고 없음</p>
+      <p><strong>SafePaste</strong> — 무료 공개 · 2026-12-30</p>
+      <p>입력 원문 서버 전송 0 · 개인정보 수집 0 · 서드파티 광고/분석 JS 0건</p>
     </div>
   </footer>
 

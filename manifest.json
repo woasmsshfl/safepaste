@@ -4,7 +4,7 @@
   "canonical_url": "https://safepaste-kr.pages.dev/",
   "source_of_truth": "woasmsshfl/safepaste (main)",
   "mirror": "woasmsshfl/agentpeerchat_relay experiments/biz-a (public/ + dist/safepaste.html)",
-  "generated_at": "2026-12-29T15:56:40Z",
+  "generated_at": "2026-12-29T21:17:26.142Z",
   "hash_algorithm": "sha256",
   "hash_modes": {
     "sha256_lf": "UTF-8 text, CRLF→LF normalized, then sha256",
@@ -12,9 +12,9 @@
   },
   "site_files": {
     "index.html": {
-      "bytes": 18625,
-      "sha256_lf": "1524dc375e3fd7b9b325f35a6fae505062360176f99eb7fe0f5a99e08dbf5b19",
-      "sha256_raw": "1524dc375e3fd7b9b325f35a6fae505062360176f99eb7fe0f5a99e08dbf5b19"
+      "bytes": 20960,
+      "sha256_lf": "e95e6cd65edf19b7f2d37532b21184e457d2d7be9e68c43017e42a3de7fe8f9a",
+      "sha256_raw": "e95e6cd65edf19b7f2d37532b21184e457d2d7be9e68c43017e42a3de7fe8f9a"
     },
     "styles.css": {
       "bytes": 14580,
@@ -28,8 +28,8 @@
     },
     "local-stats.js": {
       "bytes": 2824,
-      "sha256_lf": "57067e4fc95e961b75e15ac09e68558859e8c3e0124212518213f4c7e2585301",
-      "sha256_raw": "57067e4fc95e961b75e15ac09e68558859e8c3e0124212518213f4c7e2585301"
+      "sha256_lf": "b2c61a5f633bae5ec9eca53099dd3162d5dcaae7f8b9cbe68537f156662e7615",
+      "sha256_raw": "b2c61a5f633bae5ec9eca53099dd3162d5dcaae7f8b9cbe68537f156662e7615"
     },
     "app.js": {
       "bytes": 8480,
@@ -48,8 +48,8 @@
     },
     "sitemap.xml": {
       "bytes": 273,
-      "sha256_lf": "18e28e22fe2220b78deb69c36fae093c9ab6ad9accc3fa25b2541cb50889d274",
-      "sha256_raw": "18e28e22fe2220b78deb69c36fae093c9ab6ad9accc3fa25b2541cb50889d274"
+      "sha256_lf": "2599fbd128c3bee8f4636d4843882b9c6470b0e260551d4a45f6c5165dd88a89",
+      "sha256_raw": "2599fbd128c3bee8f4636d4843882b9c6470b0e260551d4a45f6c5165dd88a89"
     },
     "_headers": {
       "bytes": 361,
@@ -59,8 +59,8 @@
   },
   "single_file": {
     "name": "safepaste.html",
-    "bytes": 58247,
-    "sha256_lf": "34c765a06a2f162031b1c34179d0707da848e51ddfafc2d84f4f5dbd0a639634",
-    "sha256_raw": "34c765a06a2f162031b1c34179d0707da848e51ddfafc2d84f4f5dbd0a639634"
+    "bytes": 60582,
+    "sha256_lf": "dfc7e5ba2fb6f9a2fb1a47d160f651711bf6381f34219290d274cbe63958c7dc",
+    "sha256_raw": "dfc7e5ba2fb6f9a2fb1a47d160f651711bf6381f34219290d274cbe63958c7dc"
   }
 }

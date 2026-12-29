@@ -319,12 +319,12 @@ export const SAMPLES = [
   {
     id: "spring_log",
     label: "스프링 부트 오류 로그",
-    text: `2026-12-23 09:14:02 ERROR [http-nio-8080-exec-7] c.k.portal.AuthController - 로그인 실패
+    text: `2026-12-23 09:14:02 ERROR [http-nio-8080-exec-7] c.e.portal.AuthController - 로그인 실패
 java.lang.IllegalArgumentException: invalid user
-    at com.kotra.portal.AuthController.login(AuthController.java:142)
-2026-12-23 09:14:02 WARN  c.k.portal.AuditLogger - failed login attempt for user kim.dev@example.com from 121.130.12.45
-2026-12-23 09:14:03 INFO  c.k.portal.MemberService - lookup member=900101-1234567 phone=010-1234-5678
-2026-12-23 09:14:05 DEBUG c.k.portal.TokenService - Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U`,
+    at com.example.portal.AuthController.login(AuthController.java:142)
+2026-12-23 09:14:02 WARN  c.e.portal.AuditLogger - failed login attempt for user kim.dev@example.com from 121.130.12.45
+2026-12-23 09:14:03 INFO  c.e.portal.MemberService - lookup member=900101-1234567 phone=010-1234-5678
+2026-12-23 09:14:05 DEBUG c.e.portal.TokenService - Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U`,
   },
   {
     id: "sql_batch",

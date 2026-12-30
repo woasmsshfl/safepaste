@@ -28,9 +28,14 @@ jobs:
       - name: Assemble dist (site files only)
         run: |
           mkdir -p dist
-          cp index.html app.js mask-engine.js local-stats.js styles.css \
+          cp index.html app.js mask-engine.js local-stats.js rule-pack.js styles.css \
              favicon.svg robots.txt sitemap.xml _headers dist/
           ls -la dist
+
+      - name: Verify deploy guard (dist artifacts + selftest)
+        run: |
+          node scripts/verify-deploy-guard.mjs --selftest
+          node scripts/verify-deploy-guard.mjs --dist dist
 
       - name: Check deploy secrets
         env:
@@ -48,3 +53,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=safepaste-kr --branch=main
+
+      - name: Verify live deploy guard (hash + CSP)
+        run: node scripts/verify-deploy-guard.mjs --live --base https://safepaste-kr.pages.dev --dist dist --retries 5 --retry-delay-ms 6000

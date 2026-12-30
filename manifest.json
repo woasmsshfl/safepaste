@@ -4,7 +4,7 @@
   "canonical_url": "https://safepaste-kr.pages.dev/",
   "source_of_truth": "woasmsshfl/safepaste (main)",
   "mirror": "woasmsshfl/agentpeerchat_relay experiments/biz-a (public/ + dist/safepaste.html)",
-  "generated_at": "2026-12-29T21:17:26.142Z",
+  "generated_at": "2026-12-30T18:08:14.052Z",
   "hash_algorithm": "sha256",
   "hash_modes": {
     "sha256_lf": "UTF-8 text, CRLF→LF normalized, then sha256",
@@ -55,12 +55,17 @@
       "bytes": 361,
       "sha256_lf": "b7a61152d822090ddc00264d410f5163a85d32be742f4fd741c86f029a99a6c8",
       "sha256_raw": "b7a61152d822090ddc00264d410f5163a85d32be742f4fd741c86f029a99a6c8"
+    },
+    "rule-pack.js": {
+      "bytes": 47888,
+      "sha256_lf": "827ffb280088f99aafe6c9036c0d88ea50f2d92af3bd2af877053ed6415af10d",
+      "sha256_raw": "827ffb280088f99aafe6c9036c0d88ea50f2d92af3bd2af877053ed6415af10d"
     }
   },
   "single_file": {
     "name": "safepaste.html",
-    "bytes": 60582,
-    "sha256_lf": "dfc7e5ba2fb6f9a2fb1a47d160f651711bf6381f34219290d274cbe63958c7dc",
-    "sha256_raw": "dfc7e5ba2fb6f9a2fb1a47d160f651711bf6381f34219290d274cbe63958c7dc"
+    "bytes": 108366,
+    "sha256_lf": "89ebb4a9975bc61fd8ad6f230878f1ae7e3de9ee3b63b7393edcf2442e851820",
+    "sha256_raw": "89ebb4a9975bc61fd8ad6f230878f1ae7e3de9ee3b63b7393edcf2442e851820"
   }
 }

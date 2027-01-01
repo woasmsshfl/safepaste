@@ -131,6 +131,23 @@
           <button type="button" class="btn btn-chip" data-sample="customer_memo">고객 문의 메모</button>
         </div>
 
+        <fieldset class="file-panel" id="file-panel">
+          <legend>로컬 파일 마스킹 <span class="legend-sub">(.txt · .csv · .log · 최대 5MiB · 브라우저 로컬 처리 · 서버 전송 0B)</span></legend>
+          <div class="file-controls">
+            <label for="file-input" class="file-label">파일 선택:</label>
+            <input type="file" id="file-input" accept=".txt,.csv,.log,text/plain,text/csv" aria-describedby="file-hint" />
+            <label class="rule-item file-optin">
+              <input type="checkbox" id="file-neutralize-formulas" />
+              <span class="rule-label">CSV 수식 중화(선택)</span>
+              <span class="rule-hint">셀 앞 =, +, -, @ 등에 작은따옴표(') 접두어 추가</span>
+            </label>
+          </div>
+          <p id="file-hint" class="micro-note">
+            UTF-8 인코딩 기준입니다. EUC-KR/CP949 등 비 UTF-8 파일은 대체문자(U+FFFD) 경고가 표시되니 UTF-8로 다시 저장해 사용하세요. 사후 검증을 통과(<code>downloadAllowed=true</code>)한 경우에만 파일 다운로드가 열립니다.
+          </p>
+          <p id="file-status" class="file-status" role="status" aria-live="polite" hidden></p>
+        </fieldset>
+
         <fieldset class="rules-panel">
           <legend>감지 규칙 <span class="legend-sub">(기본 12종 자동 + IP 선택)</span></legend>
           <div id="rule-list" class="rule-list"></div>

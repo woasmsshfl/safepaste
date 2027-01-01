@@ -5,6 +5,7 @@
 import { RULES, SAMPLES, maskText, unmaskText, MASK_ENGINE_VERSION } from "./mask-engine.js";
 import { readStats, recordVisit, recordRun, clearStats } from "./local-stats.js";
 import { verifyMaskedOutput } from "./post-verify-gate.js";
+import { maskLocalFile, triggerLocalDownload } from "./file-masker.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -27,11 +28,16 @@ const els = {
   verifyStatus: $("verify-gate-status"),
   verifyOverrideWrap: $("verify-override-wrap"),
   verifyOverrideCb: $("verify-override-cb"),
+  fileInput: $("file-input"),
+  fileNeutralizeFormulas: $("file-neutralize-formulas"),
+  fileStatus: $("file-status"),
 };
 
 /** 마지막 실행 결과 — 탭 메모리에만 존재한다. */
 let lastResult = null;
 let lastVerify = null;
+let lastFileMeta = null;
+let lastFileResult = null;
 let autoTimer = null;
 
 function enabledRuleIds() {
@@ -96,11 +102,37 @@ function runPostVerify(outputText, sourceInput, knownFindings) {
   });
 }
 
+function setFileStatus(message, level = "info") {
+  if (!els.fileStatus) return;
+  if (!message) {
+    els.fileStatus.textContent = "";
+    els.fileStatus.hidden = true;
+    els.fileStatus.className = "file-status";
+    return;
+  }
+  els.fileStatus.textContent = message;
+  els.fileStatus.hidden = false;
+  els.fileStatus.className = `file-status is-${level}`;
+}
+
+function clearFileMode() {
+  lastFileMeta = null;
+  lastFileResult = null;
+  if (els.btnDownload) els.btnDownload.textContent = ".txt 다운로드";
+  setFileStatus("");
+}
+
 function syncExportButtons() {
   const hasOutput = Boolean(els.out.value);
   if (!hasOutput) {
     els.btnCopy.disabled = true;
     els.btnDownload.disabled = true;
+    return;
+  }
+  if (lastFileResult) {
+    const allowed = Boolean(lastFileResult.ok && lastFileResult.downloadAllowed === true);
+    els.btnCopy.disabled = !allowed;
+    els.btnDownload.disabled = !allowed;
     return;
   }
   const blocked = Boolean(lastVerify && !lastVerify.allow);
@@ -131,7 +163,7 @@ function applyGateUI(verifyRes) {
   } else {
     els.verifyStatus.textContent = `사후 검증 BLOCK (${verifyRes.reasonCode}) · 차단 항목 ${verifyRes.blockingCount}건${suffix} — 복사·다운로드가 비활성화되었습니다.`;
     els.verifyStatus.className = "verify-gate-status is-block";
-    if (els.verifyOverrideWrap) els.verifyOverrideWrap.hidden = false;
+    if (els.verifyOverrideWrap) els.verifyOverrideWrap.hidden = Boolean(lastFileResult);
   }
   syncExportButtons();
 }
@@ -188,7 +220,98 @@ function renderLocalStats() {
   els.localStats.textContent = `이 브라우저 누적: 방문 ${visitText} · 마스킹 ${runText} — localStorage에만 기록, 서버 전송 없음`;
 }
 
+function runFileMask(countRun) {
+  if (!lastFileMeta) return;
+  const content = els.src.value;
+  const res = maskLocalFile({
+    filename: lastFileMeta.filename,
+    mimeType: lastFileMeta.mimeType,
+    sizeBytes: lastFileMeta.sizeBytes,
+    content,
+    rules: enabledRuleIds(),
+    neutralizeFormulas: Boolean(els.fileNeutralizeFormulas && els.fileNeutralizeFormulas.checked),
+    checkIpAsWarn: true,
+  });
+  if (!res.ok) {
+    lastResult = null;
+    lastFileResult = null;
+    els.out.value = "";
+    updateCharCounts();
+    renderFindings([]);
+    resetGateUI();
+    setEmptyStats("파일 검증에 실패했습니다.");
+    setFileStatus(`차단 (${res.reasonCode}): ${res.message}`, "block");
+    els.btnCopy.disabled = true;
+    els.btnDownload.disabled = true;
+    els.btnUnmask.disabled = true;
+    return;
+  }
+  lastFileResult = res;
+  lastResult = { output: res.output, findings: res.findings, stats: res.stats };
+  els.out.value = res.output;
+  updateCharCounts();
+  const st = res.stats;
+  setActiveStats(
+    `[파일] ${st.totalOccurrences}건 마스킹 · 고유 ${st.uniqueValues}개 · ${st.bytesIn.toLocaleString("ko-KR")}→${st.bytesOut.toLocaleString("ko-KR")}B · ${st.durationMs}ms · 서버 전송 0바이트`
+  );
+  renderFindings(res.findings);
+  if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
+  applyGateUI(res.verify);
+  els.btnUnmask.disabled = res.findings.length === 0;
+  if (els.btnDownload) {
+    const extLabel = res.downloadFilename.endsWith(".csv") ? ".csv" : ".txt";
+    els.btnDownload.textContent = `${extLabel} 다운로드`;
+  }
+  const warnings = [];
+  if (res.stats.hasReplacementChar) {
+    warnings.push("EUC-KR/CP949 등 비 UTF-8 인코딩 의심 대체문자(U+FFFD)가 감지되었습니다. UTF-8로 다시 저장 후 재시도하세요.");
+  }
+  if (res.csvMeta && res.csvMeta.unclosedQuote) {
+    warnings.push("CSV에 닫히지 않은 따옴표가 감지되었습니다.");
+  }
+  if (res.csvMeta && !res.csvMeta.structurePreserved) {
+    warnings.push("CSV 행/열 구조 변경이 감지되었습니다. 결과를 확인하세요.");
+  }
+  if (!res.downloadAllowed) {
+    warnings.push(`사후 검증 미통과(${res.reasonCode})로 다운로드가 차단되었습니다.`);
+    setFileStatus(warnings.join(" "), "block");
+  } else if (warnings.length) {
+    setFileStatus(`경고: ${warnings.join(" ")}`, "warn");
+  } else {
+    const formulaNote = els.fileNeutralizeFormulas && els.fileNeutralizeFormulas.checked ? " · CSV 수식 중화 적용" : "";
+    setFileStatus(`로컬 파일 처리 완료 (${res.downloadFilename}${formulaNote}) · 서버 전송 0바이트`, "pass");
+  }
+  if (countRun) {
+    recordRun();
+    renderLocalStats();
+  }
+}
+
+async function handleFileSelect(evt) {
+  const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
+  if (!file) return;
+  try {
+    const content = await file.text();
+    lastFileMeta = {
+      filename: file.name,
+      mimeType: file.type,
+      sizeBytes: file.size,
+    };
+    els.src.value = content;
+    updateCharCounts();
+    runFileMask(true);
+  } catch {
+    lastFileMeta = null;
+    lastFileResult = null;
+    setFileStatus("파일을 로컬에서 읽는 중 오류가 발생했습니다.", "block");
+  }
+}
+
 function runMask(countRun) {
+  if (lastFileMeta) {
+    runFileMask(countRun);
+    return;
+  }
   const input = els.src.value;
   if (!input.trim()) {
     lastResult = null;
@@ -221,6 +344,7 @@ function runMask(countRun) {
 }
 
 function scheduleAutoMask() {
+  clearFileMode();
   updateCharCounts();
   if (autoTimer) clearTimeout(autoTimer);
   autoTimer = setTimeout(() => {
@@ -232,6 +356,10 @@ function scheduleAutoMask() {
 async function copyOutput() {
   const text = els.out.value;
   if (!text) return;
+  if (lastFileResult && (!lastFileResult.ok || lastFileResult.downloadAllowed !== true)) {
+    setActiveStats("사후 검증 미통과(downloadAllowed=false)로 복사가 차단되었습니다.");
+    return;
+  }
   const verifyRes = runPostVerify(text, els.src.value, lastResult ? lastResult.findings : []);
   applyGateUI(verifyRes);
   if (!verifyRes.allow && !(els.verifyOverrideCb && els.verifyOverrideCb.checked)) {
@@ -257,6 +385,17 @@ async function copyOutput() {
 function downloadOutput() {
   const text = els.out.value;
   if (!text) return;
+  if (lastFileResult) {
+    if (!lastFileResult.ok || lastFileResult.downloadAllowed !== true) {
+      setActiveStats("사후 검증 미통과(downloadAllowed=false)로 파일 다운로드가 차단되었습니다.");
+      return;
+    }
+    const dl = triggerLocalDownload(lastFileResult);
+    if (!dl.downloaded) {
+      setActiveStats(`파일 다운로드가 차단되었습니다 (${dl.reasonCode}).`);
+    }
+    return;
+  }
   const verifyRes = runPostVerify(text, els.src.value, lastResult ? lastResult.findings : []);
   applyGateUI(verifyRes);
   if (!verifyRes.allow && !(els.verifyOverrideCb && els.verifyOverrideCb.checked)) {
@@ -278,6 +417,7 @@ function downloadOutput() {
 
 function unmaskOutput() {
   if (!lastResult || !lastResult.findings.length) return;
+  lastFileResult = null;
   els.out.value = unmaskText(lastResult.output, lastResult.findings);
   updateCharCounts();
   if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
@@ -289,6 +429,8 @@ function resetAll() {
   els.src.value = "";
   els.out.value = "";
   lastResult = null;
+  clearFileMode();
+  if (els.fileInput) els.fileInput.value = "";
   setEmptyStats("아직 실행하지 않았습니다.");
   renderFindings([]);
   resetGateUI();
@@ -301,6 +443,8 @@ function resetAll() {
 function loadSample(id, evt) {
   const sample = SAMPLES.find((s) => s.id === id);
   if (!sample) return;
+  clearFileMode();
+  if (els.fileInput) els.fileInput.value = "";
   els.src.value = sample.text;
   updateCharCounts();
   runMask(true);
@@ -314,6 +458,14 @@ function init() {
   resetAll();
 
   els.src.addEventListener("input", scheduleAutoMask);
+  if (els.fileInput) {
+    els.fileInput.addEventListener("change", handleFileSelect);
+  }
+  if (els.fileNeutralizeFormulas) {
+    els.fileNeutralizeFormulas.addEventListener("change", () => {
+      if (lastFileMeta) runFileMask(false);
+    });
+  }
   if (els.verifyOverrideCb) {
     els.verifyOverrideCb.addEventListener("change", syncExportButtons);
   }

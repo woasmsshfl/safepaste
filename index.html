@@ -163,6 +163,13 @@
               <button type="button" id="btn-unmask" class="btn btn-ghost" disabled>세션 내 원복</button>
             </div>
             <p id="result-stats" class="result-stats" aria-live="polite">아직 실행하지 않았습니다.</p>
+            <p id="verify-gate-status" class="verify-gate-status is-idle" role="status" aria-live="polite">사후 검증 대기 중</p>
+            <div id="verify-override-wrap" class="verify-override" hidden>
+              <label class="verify-override-label">
+                <input type="checkbox" id="verify-override-cb" />
+                <span>잔존 의심 항목을 직접 확인했으며 이번 결과만 임시로 복사·다운로드합니다.</span>
+              </label>
+            </div>
             <details id="findings-panel" class="findings">
               <summary>치환 내역 <span class="summary-sub">(이 탭 메모리에만 존재 · 저장 안 함)</span></summary>
               <div id="findings-body" class="findings-body"></div>

@@ -28,7 +28,7 @@ jobs:
       - name: Assemble dist (site files only)
         run: |
           mkdir -p dist
-          cp index.html app.js mask-engine.js local-stats.js rule-pack.js styles.css \
+          cp index.html app.js mask-engine.js post-verify-gate.js local-stats.js rule-pack.js styles.css \
              favicon.svg robots.txt sitemap.xml _headers dist/
           ls -la dist
 

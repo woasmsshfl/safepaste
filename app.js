@@ -4,6 +4,7 @@
  */
 import { RULES, SAMPLES, maskText, unmaskText, MASK_ENGINE_VERSION } from "./mask-engine.js";
 import { readStats, recordVisit, recordRun, clearStats } from "./local-stats.js";
+import { verifyMaskedOutput } from "./post-verify-gate.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,10 +24,14 @@ const els = {
   findingsBody: $("findings-body"),
   localStats: $("local-stats"),
   btnClearStats: $("btn-clear-stats"),
+  verifyStatus: $("verify-gate-status"),
+  verifyOverrideWrap: $("verify-override-wrap"),
+  verifyOverrideCb: $("verify-override-cb"),
 };
 
 /** 마지막 실행 결과 — 탭 메모리에만 존재한다. */
 let lastResult = null;
+let lastVerify = null;
 let autoTimer = null;
 
 function enabledRuleIds() {
@@ -66,6 +71,69 @@ function setEmptyStats(message) {
 function setActiveStats(message) {
   els.resultStats.textContent = message;
   els.resultStats.classList.remove("is-empty");
+}
+
+function formatVerifyCategories(findings) {
+  const cats = [...new Set((findings || []).map((f) => f.category).filter(Boolean))];
+  return cats.length ? cats.join(", ") : "";
+}
+
+function resetGateUI() {
+  lastVerify = null;
+  if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
+  if (els.verifyOverrideWrap) els.verifyOverrideWrap.hidden = true;
+  if (els.verifyStatus) {
+    els.verifyStatus.textContent = "사후 검증 대기 중";
+    els.verifyStatus.className = "verify-gate-status is-idle";
+  }
+}
+
+function runPostVerify(outputText, sourceInput, knownFindings) {
+  return verifyMaskedOutput(outputText, {
+    sourceInput,
+    knownFindings,
+    checkIpAsWarn: true,
+  });
+}
+
+function syncExportButtons() {
+  const hasOutput = Boolean(els.out.value);
+  if (!hasOutput) {
+    els.btnCopy.disabled = true;
+    els.btnDownload.disabled = true;
+    return;
+  }
+  const blocked = Boolean(lastVerify && !lastVerify.allow);
+  const overrideChecked = Boolean(els.verifyOverrideCb && els.verifyOverrideCb.checked);
+  const disabled = blocked && !overrideChecked;
+  els.btnCopy.disabled = disabled;
+  els.btnDownload.disabled = disabled;
+}
+
+function applyGateUI(verifyRes) {
+  lastVerify = verifyRes;
+  if (!els.verifyStatus) {
+    syncExportButtons();
+    return;
+  }
+  const cats = formatVerifyCategories(verifyRes.findings);
+  const suffix = cats ? ` [${cats}]` : "";
+  if (verifyRes.verdict === "PASS") {
+    els.verifyStatus.textContent = `사후 검증 PASS · 잔존 민감정보 미탐지 (${verifyRes.scanMs}ms)`;
+    els.verifyStatus.className = "verify-gate-status is-pass";
+    if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
+    if (els.verifyOverrideWrap) els.verifyOverrideWrap.hidden = true;
+  } else if (verifyRes.verdict === "WARN") {
+    els.verifyStatus.textContent = `사후 검증 WARN · 주의 항목 ${verifyRes.warningCount}건${suffix} — 확인 후 복사하세요.`;
+    els.verifyStatus.className = "verify-gate-status is-warn";
+    if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
+    if (els.verifyOverrideWrap) els.verifyOverrideWrap.hidden = true;
+  } else {
+    els.verifyStatus.textContent = `사후 검증 BLOCK (${verifyRes.reasonCode}) · 차단 항목 ${verifyRes.blockingCount}건${suffix} — 복사·다운로드가 비활성화되었습니다.`;
+    els.verifyStatus.className = "verify-gate-status is-block";
+    if (els.verifyOverrideWrap) els.verifyOverrideWrap.hidden = false;
+  }
+  syncExportButtons();
 }
 
 function renderFindings(findings) {
@@ -128,6 +196,7 @@ function runMask(countRun) {
     updateCharCounts();
     setEmptyStats("아직 실행하지 않았습니다.");
     renderFindings([]);
+    resetGateUI();
     els.btnCopy.disabled = true;
     els.btnDownload.disabled = true;
     els.btnUnmask.disabled = true;
@@ -142,8 +211,8 @@ function runMask(countRun) {
     `${st.totalOccurrences}건 마스킹 · 고유 ${st.uniqueValues}개 · ${st.charsIn.toLocaleString("ko-KR")}→${st.charsOut.toLocaleString("ko-KR")}자 · ${st.durationMs}ms · 서버 전송 0바이트`
   );
   renderFindings(result.findings);
-  els.btnCopy.disabled = false;
-  els.btnDownload.disabled = false;
+  if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
+  applyGateUI(runPostVerify(result.output, input, result.findings));
   els.btnUnmask.disabled = result.findings.length === 0;
   if (countRun) {
     recordRun();
@@ -163,6 +232,12 @@ function scheduleAutoMask() {
 async function copyOutput() {
   const text = els.out.value;
   if (!text) return;
+  const verifyRes = runPostVerify(text, els.src.value, lastResult ? lastResult.findings : []);
+  applyGateUI(verifyRes);
+  if (!verifyRes.allow && !(els.verifyOverrideCb && els.verifyOverrideCb.checked)) {
+    setActiveStats("사후 검증 BLOCK으로 복사가 차단되었습니다. 잔존 항목 확인 후 임시 허용 체크박스를 선택하세요.");
+    return;
+  }
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
       await navigator.clipboard.writeText(text);
@@ -182,6 +257,12 @@ async function copyOutput() {
 function downloadOutput() {
   const text = els.out.value;
   if (!text) return;
+  const verifyRes = runPostVerify(text, els.src.value, lastResult ? lastResult.findings : []);
+  applyGateUI(verifyRes);
+  if (!verifyRes.allow && !(els.verifyOverrideCb && els.verifyOverrideCb.checked)) {
+    setActiveStats("사후 검증 BLOCK으로 다운로드가 차단되었습니다. 잔존 항목 확인 후 임시 허용 체크박스를 선택하세요.");
+    return;
+  }
   const blow = new Blob([text], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blow);
   const a = document.createElement("a");
@@ -199,6 +280,8 @@ function unmaskOutput() {
   if (!lastResult || !lastResult.findings.length) return;
   els.out.value = unmaskText(lastResult.output, lastResult.findings);
   updateCharCounts();
+  if (els.verifyOverrideCb) els.verifyOverrideCb.checked = false;
+  applyGateUI(runPostVerify(els.out.value, els.src.value, lastResult.findings));
   setActiveStats("세션 메모리의 치환 내역으로 원문을 복원했습니다. 확인용으로만 쓰고 다시 복사하지 마세요.");
 }
 
@@ -208,6 +291,7 @@ function resetAll() {
   lastResult = null;
   setEmptyStats("아직 실행하지 않았습니다.");
   renderFindings([]);
+  resetGateUI();
   updateCharCounts();
   els.btnCopy.disabled = true;
   els.btnDownload.disabled = true;
@@ -230,6 +314,9 @@ function init() {
   resetAll();
 
   els.src.addEventListener("input", scheduleAutoMask);
+  if (els.verifyOverrideCb) {
+    els.verifyOverrideCb.addEventListener("change", syncExportButtons);
+  }
   els.btnMask.addEventListener("click", () => runMask(true));
   els.btnReset.addEventListener("click", resetAll);
   els.btnCopy.addEventListener("click", copyOutput);

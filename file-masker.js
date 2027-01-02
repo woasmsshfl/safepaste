@@ -56,6 +56,90 @@ function utf8ByteLength(str) {
 }
 
 /**
+ * 로컬 파일 바이트를 UTF-8 우선(strict, BOM 보존)으로 디코딩하고,
+ * UTF-8 바이트 시퀀스가 유효하지 않은 경우에만 EUC-KR/CP949(WHATWG "euc-kr", strict)로 폴백한다.
+ *
+ * - 정상 UTF-8(BOM, 이모지, 리터럴 U+FFFD 포함)은 fatal UTF-8 디코딩에 성공하므로
+ *   절대 EUC-KR로 오디코딩되지 않는다.
+ * - UTF-8과 EUC-KR/CP949 모두 실패하면 fail-closed(ok: false, UNSUPPORTED_ENCODING)를 반환한다.
+ * - 출처: WHATWG Encoding Standard (https://encoding.spec.whatwg.org/) — "euc-kr" 라벨은 CP949/UHC 확장 포함.
+ *
+ * @param {ArrayBuffer | ArrayBufferView} inputBytes
+ */
+export function decodeLocalFileBytes(inputBytes) {
+  if (!inputBytes) {
+    return {
+      ok: false,
+      reasonCode: "INVALID_BYTES",
+      encoding: "unknown",
+      encodingLabel: "알 수 없음",
+      usedFallback: false,
+      hasReplacementChar: false,
+      message: "파일 바이트를 읽을 수 없습니다.",
+    };
+  }
+  const bytes =
+    inputBytes instanceof Uint8Array
+      ? inputBytes
+      : ArrayBuffer.isView(inputBytes)
+        ? new Uint8Array(inputBytes.buffer, inputBytes.byteOffset, inputBytes.byteLength)
+        : new Uint8Array(inputBytes);
+
+  if (typeof TextDecoder === "undefined") {
+    return {
+      ok: false,
+      reasonCode: "DECODER_UNAVAILABLE",
+      encoding: "unknown",
+      encodingLabel: "알 수 없음",
+      usedFallback: false,
+      hasReplacementChar: false,
+      message: "브라우저가 TextDecoder API를 지원하지 않습니다. UTF-8로 다시 저장 후 재시도하세요.",
+    };
+  }
+
+  // 1) UTF-8 strict 디코딩 우선 (ignoreBOM: true로 기존 parseCsvRfc4180 BOM 보존 동작 유지)
+  try {
+    const utf8Text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+    return {
+      ok: true,
+      text: utf8Text,
+      encoding: "utf-8",
+      encodingLabel: "UTF-8",
+      usedFallback: false,
+      hasReplacementChar: utf8Text.includes("\uFFFD"),
+    };
+  } catch {
+    // 유효하지 않은 UTF-8 바이트 시퀀스 -> CP949/EUC-KR 폴백 시도
+  }
+
+  // 2) EUC-KR/CP949 strict 폴백 (WHATWG Encoding Standard상 "euc-kr"는 CP949/UHC 확장 포함)
+  try {
+    const eucKrText = new TextDecoder("euc-kr", { fatal: true }).decode(bytes);
+    return {
+      ok: true,
+      text: eucKrText,
+      encoding: "euc-kr",
+      encodingLabel: "EUC-KR/CP949 (자동 폴백)",
+      usedFallback: true,
+      hasReplacementChar: eucKrText.includes("\uFFFD"),
+    };
+  } catch {
+    // 양쪽 다 실패 -> fail-closed
+  }
+
+  return {
+    ok: false,
+    reasonCode: "UNSUPPORTED_ENCODING",
+    encoding: "unknown",
+    encodingLabel: "알 수 없음",
+    usedFallback: false,
+    hasReplacementChar: true,
+    message:
+      "UTF-8 및 EUC-KR/CP949 모두에서 디코딩에 실패했습니다(대체문자/손상 바이트 감지). UTF-8로 다시 저장 후 재시도하세요.",
+  };
+}
+
+/**
  * 업로드(로컬 선택) 파일 메타 및 내용 사전 검증.
  *
  * @param {{

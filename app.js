@@ -5,7 +5,7 @@
 import { RULES, SAMPLES, maskText, unmaskText, MASK_ENGINE_VERSION } from "./mask-engine.js";
 import { readStats, recordVisit, recordRun, clearStats } from "./local-stats.js";
 import { verifyMaskedOutput } from "./post-verify-gate.js";
-import { maskLocalFile, triggerLocalDownload } from "./file-masker.js";
+import { decodeLocalFileBytes, maskLocalFile, triggerLocalDownload } from "./file-masker.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -272,14 +272,15 @@ function runFileMask(countRun) {
   if (res.csvMeta && !res.csvMeta.structurePreserved) {
     warnings.push("CSV 행/열 구조 변경이 감지되었습니다. 결과를 확인하세요.");
   }
+  const encLabel = lastFileMeta.encodingLabel || "UTF-8";
   if (!res.downloadAllowed) {
     warnings.push(`사후 검증 미통과(${res.reasonCode})로 다운로드가 차단되었습니다.`);
-    setFileStatus(warnings.join(" "), "block");
+    setFileStatus(`차단 [${encLabel}]: ${warnings.join(" ")}`, "block");
   } else if (warnings.length) {
-    setFileStatus(`경고: ${warnings.join(" ")}`, "warn");
+    setFileStatus(`경고 [${encLabel}]: ${warnings.join(" ")}`, "warn");
   } else {
     const formulaNote = els.fileNeutralizeFormulas && els.fileNeutralizeFormulas.checked ? " · CSV 수식 중화 적용" : "";
-    setFileStatus(`로컬 파일 처리 완료 (${res.downloadFilename}${formulaNote}) · 서버 전송 0바이트`, "pass");
+    setFileStatus(`로컬 파일 처리 완료 (${res.downloadFilename} · 인코딩: ${encLabel}${formulaNote}) · 서버 전송 0바이트`, "pass");
   }
   if (countRun) {
     recordRun();
@@ -291,13 +292,32 @@ async function handleFileSelect(evt) {
   const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
   if (!file) return;
   try {
-    const content = await file.text();
+    const buffer = await file.arrayBuffer();
+    const decoded = decodeLocalFileBytes(buffer);
+    if (!decoded.ok) {
+      lastFileMeta = null;
+      lastFileResult = null;
+      lastResult = null;
+      els.out.value = "";
+      updateCharCounts();
+      renderFindings([]);
+      resetGateUI();
+      setEmptyStats("파일 인코딩 검증에 실패했습니다.");
+      setFileStatus(`차단 (${decoded.reasonCode}): ${decoded.message}`, "block");
+      els.btnCopy.disabled = true;
+      els.btnDownload.disabled = true;
+      els.btnUnmask.disabled = true;
+      return;
+    }
     lastFileMeta = {
       filename: file.name,
       mimeType: file.type,
       sizeBytes: file.size,
+      encoding: decoded.encoding,
+      encodingLabel: decoded.encodingLabel,
+      usedFallback: decoded.usedFallback,
     };
-    els.src.value = content;
+    els.src.value = decoded.text;
     updateCharCounts();
     runFileMask(true);
   } catch {
